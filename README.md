@@ -57,7 +57,26 @@ enable it with:
 eselect repository enable headspace
 ```
 
-then you can install the packages through Portage like normal.
+then install `x11-misc/pancake-lizard` through Portage.
+
+USE flags decide what gets installed:
+
+```sh
+emerge --ask x11-misc/pancake-lizard
+```
+
+for example, if you only want dwm and st:
+
+```sh
+USE="dwm st -dmenu -slock" emerge --ask x11-misc/pancake-lizard
+```
+
+available flags are:
+
+* `dmenu` — install dmenu
+* `dwm` — install dwm
+* `slock` — install slock
+* `st` — install st
 
 ## building manually
 
