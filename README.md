@@ -2,9 +2,14 @@
 
 oneshot themed suckless stuff because why not
 
-<iframe style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/album=350663391/size=large/bgcol=333333/linkcol=fe7eaf/tracklist=false/artwork=small/track=317652715/transparent=true/" seamless>
-  <a href="https://aphextwin.bandcamp.com/album/donkey-rhubarb">Donkey Rhubarb by Aphex Twin</a>
-</iframe>
+## 🎵 pancake lizard
+
+[![Pancake Lizard — Aphex Twin](https://f4.bcbits.com/img/a350663391_16.jpg)](https://aphextwin.bandcamp.com/track/pancake-lizard)
+
+**▶ [play Pancake Lizard on Bandcamp](https://aphextwin.bandcamp.com/track/pancake-lizard)**
+
+> pancake lizard by Aphex Twin  
+> from *Donkey Rhubarb*
 
 this is my collection of modified suckless programs, all themed around **OneShot** and made to fit together as one desktop setup.
 
