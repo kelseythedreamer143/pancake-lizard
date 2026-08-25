@@ -1,15 +1,15 @@
 static const char *colorname[NUMCOLS] = {
-    [BACKGROUND] = "white",
-	[INIT] =   "2d2d2d",     /* after initialization */
-	[INPUT] =  "#005577",   /* during input */
-	[FAILED] = "#CC3333",   /* wrong password */
+    [BACKGROUND] = "#1a1028",
+	[INIT] =   "#382848",
+	[INPUT] =  "#4868a8",
+	[FAILED] = "#b83040",
 };
 
 /* treat a cleared input like a wrong password (color) */
 static const int failonclear = 1;
 
 static const int logosize = 75;
-static const int logow = 12; /* Grid width and height for right center alignment*/
+static const int logow = 12;
 static const int logoh = 6;
 
 static XRectangle rectangles[9] = {
@@ -37,7 +37,7 @@ static const int pixelSize=0;
 static const char * message = "Suckless: Software that sucks less.";
 
 /* text color */
-static const char * text_color = "#ffffff";
+static const char * text_color = "#f0e8d8";
 
 /* text size (must be a valid size) */
 static const char * font_name = "6x10";
