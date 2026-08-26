@@ -13,41 +13,27 @@ oneshot themed suckless stuff because why not
 
 this is my collection of modified suckless programs, plus Pancake Lizard's own desktop components, all themed around **OneShot** and made to fit together as one desktop setup.
 
-## what's here
+## packages
 
 ### working
 
-- `sryup` — window manager, based on `dwm` / X11
-- `blueberry` — terminal, based on `st`
-- `batter` — launcher/menu, based on `dmenu`
-- `eggy` — screen locker, based on `slock`
-- `pancake-lizard` — Pancake Lizard X11 session entrypoint
+- `sryup` — window manager
+- `blueberry` — terminal
+- `batter` — launcher/menu
+- `eggy` — screen locker
+- `pancake-lizard` — X11 session entrypoint
 
 ### currently being worked on
 
-- `eggshell` — the desktop shell/bar, based on Quickshell 0.3.1 and being aggressively stripped down for Pancake Lizard
-  - X11-focused
-  - Wayland-specific code is being removed
-  - Linux desktop-service integrations that aren't needed are being removed
-  - the goal is a much smaller, lighter shell with no unnecessary dependencies
-  - themes are intended to live in `~/.config/pancake/theme.lua`
-  - intended to work independently of the WM, so `sryup`, `bspwm`, `i3`, etc. can be used
-- `src/Makefile` — planned build system for the Pancake tools; longer-term the project is moving toward **Ninja** (with CMake only used to generate `build.ninja` where appropriate)
-- **Butterscotch** — planned file manager; name/implementation still being figured out
-
-### planned / future
-
-- replace the existing WM bar with `eggshell`
-- keep wallpaper handling external/lightweight (for example, `feh`) rather than making the shell responsible for everything
-- optional **iwd-specific** network status support: network name, connection state, etc.; no NetworkManager requirement
-- portability to non-Linux systems, especially BSD/X11 environments
-- keep the core desktop independent of systemd, elogind, NetworkManager, Wayland, and other Linux-specific desktop infrastructure
+- `eggshell` — desktop shell/bar
+- `walnut` — picom fork
+- `greetd` theme
 
 ## the idea
 
 i wanted my entire X11 setup to feel like one thing instead of a bunch of random programs thrown together.
 
-so i took suckless stuff and fucked with it until it looked and behaved how i want. Pancake Lizard is deliberately small and modular: the WM, shell, launcher, terminal, and other tools don't need to be one giant monolith.
+so i took suckless stuff and fucked with it until it looked and behaved how i want. Pancake Lizard is deliberately small and modular.
 
 everything is:
 
@@ -76,10 +62,10 @@ there are ebuilds for the suite in my **headspace** Gentoo repository.
 
 ## build system
 
-The individual suckless-derived programs can still be built independently with their normal build systems. The long-term goal for the suite is to have a simple top-level build that builds all Pancake tools, with **Ninja** as the eventual build tool.
+The individual programs can be built independently. The suite is eventually moving toward **Ninja** as its build tool.
 
 ## licensing
 
 the individual programs keep their respective upstream licenses.
 
-my original code and modifications are released under **BSD-2-Clause** where applicable. Upstream-derived code remains under its upstream license (for example, MIT/X11 for the relevant suckless projects and LGPL-3.0 for Quickshell-derived code).
+my original code and modifications are released under **BSD-2-Clause** where applicable. Upstream-derived code remains under its upstream license.
