@@ -1,0 +1,706 @@
+
+================================================================
+296a4506f03bc0d74634b5196e5a9bc33a4e40df
+Initial commit
+----------------------------------------------------------------
+-	-	140141-oneshot-memory-of-distant-dream-live-wallpaper.jpg
+30	0	dmenu/LICENSE
+58	0	dmenu/Makefile
+24	0	dmenu/README
+49	0	dmenu/arg.h
+25	0	dmenu/config.def.h
+25	0	dmenu/config.h
+38	0	dmenu/config.mk
+-	-	dmenu/dmenu
+224	0	dmenu/dmenu.1
+1112	0	dmenu/dmenu.c
+-	-	dmenu/dmenu.o
+13	0	dmenu/dmenu_path
+2	0	dmenu/dmenu_run
+471	0	dmenu/drw.c
+60	0	dmenu/drw.h
+-	-	dmenu/drw.o
+-	-	dmenu/stest
+90	0	dmenu/stest.1
+109	0	dmenu/stest.c
+-	-	dmenu/stest.o
+37	0	dmenu/util.c
+9	0	dmenu/util.h
+-	-	dmenu/util.o
+38	0	dwm/LICENSE
+45	0	dwm/Makefile
+48	0	dwm/README
+159	0	dwm/config.def.h
+159	0	dwm/config.h
+35	0	dwm/config.mk
+472	0	dwm/drw.c
+60	0	dwm/drw.h
+-	-	dwm/drw.o
+-	-	dwm/dwm
+179	0	dwm/dwm.1
+2401	0	dwm/dwm.c
+-	-	dwm/dwm.o
+-	-	dwm/dwm.png
+88	0	dwm/flextile.h
+42	0	dwm/transient.c
+37	0	dwm/util.c
+9	0	dwm/util.h
+-	-	dwm/util.o
+809	0	dwm/vanitygaps.c
+22	0	index.html
+25	0	slock/LICENSE
+46	0	slock/Makefile
+24	0	slock/README
+65	0	slock/arg.h
+43	0	slock/config.def.h
+15	0	slock/config.def.h.rej
+43	0	slock/config.h
+40	0	slock/config.mk
+19	0	slock/explicit_bzero.c
+-	-	slock/explicit_bzero.o
+-	-	slock/slock
+336	0	slock/slock-dwmlogoandblurscreen-1.0.diff
+250	0	slock/slock-message-20191002-b46028b.diff
+47	0	slock/slock-user-1.5.diff
+52	0	slock/slock.1
+45	0	slock/slock.1.orig
+645	0	slock/slock.c
+-	-	slock/slock.o
+2	0	slock/util.h
+253	0	st/FAQ
+17	0	st/LEGACY
+34	0	st/LICENSE
+52	0	st/Makefile
+34	0	st/README
+28	0	st/TODO
+50	0	st/arg.h
+512	0	st/config.def.h
+512	0	st/config.h
+37	0	st/config.mk
+4393	0	st/graphics.c
+112	0	st/graphics.h
+-	-	st/graphics.o
+875	0	st/icat-mini.sh
+627	0	st/khash.h
+90	0	st/kvec.h
+391	0	st/rowcolumn_diacritics_helpers.c
+-	-	st/rowcolumn_diacritics_helpers.o
+-	-	st/st
+177	0	st/st.1
+3061	0	st/st.c
+210	0	st/st.h
+249	0	st/st.info
+-	-	st/st.o
+44	0	st/win.h
+2469	0	st/x.c
+-	-	st/x.o
+
+================================================================
+1459cac8b806eef7913e66fb59bff8211e4b65ec
+theme dmenu with st palette
+----------------------------------------------------------------
+5	5	dmenu/config.h
+
+================================================================
+7e3151e59e71db44cd3403a9980cebd3b20a45ed
+theme dwm with st palette
+----------------------------------------------------------------
+83	124	dwm/config.h
+
+================================================================
+b8faec530c102e15a61d9c60f223ff6fdd73ad9f
+theme slock with st palette
+----------------------------------------------------------------
+6	6	slock/config.h
+
+================================================================
+956c2b670431594219108b22d61c95e929a0c256
+fix dwm layout symbol
+----------------------------------------------------------------
+48	30	dwm/config.h
+
+================================================================
+f60b5b62ef0883bc280ad486cd9ecf859517b92a
+remove useless html file, and change wall name :)
+----------------------------------------------------------------
+0	22	index.html
+-	-	140141-oneshot-memory-of-distant-dream-live-wallpaper.jpg => wall.jpg
+
+================================================================
+57f906f697581520450ced4b8309bee8fec64d55
+readme
+----------------------------------------------------------------
+84	0	README.md
+
+================================================================
+803fc31cd9873d481fc58bb2abdbd9030de2b77c
+readme pt2
+----------------------------------------------------------------
+8	3	README.md
+
+================================================================
+a628cb3268c1db7aaf5fd246c26bfeef6af75661
+update readme
+----------------------------------------------------------------
+20	1	README.md
+
+================================================================
+0942aa998a649b84c76819dae9869115ac26f5b3
+update README with current development status
+----------------------------------------------------------------
+43	66	README.md
+
+================================================================
+d41aa5a817f183cd4335afeaf3cded3fadbbf1e6
+simplify README package roadmap
+----------------------------------------------------------------
+12	26	README.md
+
+================================================================
+959ffcc480eabf41d3cc4bbcdae75565fd773b1d
+unfinished quickshell rename, rename the folders and .c files yipppeeee
+----------------------------------------------------------------
+0	0	{dmenu => batter}/LICENSE
+58	0	batter/Makefile
+25	0	batter/README
+0	0	{dmenu => batter}/arg.h
+-	-	dmenu/dmenu => batter/batter
+19	16	dmenu/dmenu.1 => batter/batter.1
+6	6	dmenu/dmenu.c => batter/batter.c
+-	-	batter/batter.o
+1	1	dmenu/dmenu_path => batter/batter_path
+2	0	batter/batter_run
+2	2	{dmenu => batter}/config.def.h
+2	2	{dmenu => batter}/config.h
+1	1	{dmenu => batter}/config.mk
+-	-	{dmenu => batter}/dmenu
+-	-	batter/dmenu.o
+0	0	{dmenu => batter}/drw.c
+0	0	{dmenu => batter}/drw.h
+-	-	{dmenu => batter}/drw.o
+-	-	{dmenu => batter}/stest
+2	2	{dmenu => batter}/stest.1
+0	0	{dmenu => batter}/stest.c
+-	-	{dmenu => batter}/stest.o
+0	0	{dmenu => batter}/util.c
+0	0	{dmenu => batter}/util.h
+-	-	{dmenu => batter}/util.o
+0	0	{st => blueberry}/FAQ
+0	0	{st => blueberry}/LEGACY
+0	0	{st => blueberry}/LICENSE
+52	0	blueberry/Makefile
+34	0	blueberry/README
+0	0	{st => blueberry}/TODO
+0	0	{st => blueberry}/arg.h
+-	-	blueberry/blueberry
+22	23	st/st.1 => blueberry/blueberry.1
+1	1	st/st.c => blueberry/blueberry.c
+-	-	st/st.o => blueberry/blueberry.o
+6	6	{st => blueberry}/config.def.h
+6	6	{st => blueberry}/config.h
+1	1	{st => blueberry}/config.mk
+2	2	{st => blueberry}/graphics.c
+2	2	{st => blueberry}/graphics.h
+-	-	{st => blueberry}/graphics.o
+1	1	{st => blueberry}/icat-mini.sh
+0	0	{st => blueberry}/khash.h
+0	0	{st => blueberry}/kvec.h
+0	0	{st => blueberry}/rowcolumn_diacritics_helpers.c
+-	-	{st => blueberry}/rowcolumn_diacritics_helpers.o
+-	-	blueberry/st
+0	0	{st => blueberry}/st.h
+7	7	{st => blueberry}/st.info
+-	-	{st => blueberry}/st.o
+0	0	{st => blueberry}/win.h
+1	1	{st => blueberry}/x.c
+-	-	blueberry/x.o
+0	58	dmenu/Makefile
+0	24	dmenu/README
+-	-	dmenu/dmenu.o
+0	2	dmenu/dmenu_run
+0	45	dwm/Makefile
+0	48	dwm/README
+-	-	dwm/dwm
+-	-	dwm/dwm.o
+83	0	eggshell/.clang-format
+72	0	eggshell/.clang-tidy
+18	0	eggshell/.editorconfig
+257	0	eggshell/BUILD.md
+143	0	eggshell/CMakeLists.txt
+40	0	eggshell/CONTRIBUTING.md
+226	0	eggshell/HACKING.md
+44	0	eggshell/Justfile
+165	0	eggshell/LICENSE
+621	0	eggshell/LICENSE-GPL
+26	0	eggshell/README.md
+7	0	eggshell/assets/org.quickshell.desktop
+1	0	eggshell/assets/quickshell.svg
+1	0	eggshell/changelog/v0.1.0.md
+84	0	eggshell/changelog/v0.2.0.md
+17	0	eggshell/changelog/v0.2.1.md
+89	0	eggshell/changelog/v0.3.0.md
+23	0	eggshell/changelog/v0.3.1.md
+11	0	eggshell/ci/matrix.nix
+97	0	eggshell/ci/nix-checkouts.nix
+7	0	eggshell/ci/variations.nix
+89	0	eggshell/cmake/install-qml-module.cmake
+85	0	eggshell/cmake/pch.cmake
+29	0	eggshell/cmake/util.cmake
+24	0	eggshell/src/CMakeLists.txt
+14	0	eggshell/src/build/CMakeLists.txt
+15	0	eggshell/src/build/build.hpp.in
+66	0	eggshell/src/core/CMakeLists.txt
+258	0	eggshell/src/core/boundcomponent.cpp
+125	0	eggshell/src/core/boundcomponent.hpp
+88	0	eggshell/src/core/clock.cpp
+91	0	eggshell/src/core/clock.hpp
+276	0	eggshell/src/core/colorquantizer.cpp
+146	0	eggshell/src/core/colorquantizer.hpp
+9	0	eggshell/src/core/common.cpp
+13	0	eggshell/src/core/common.hpp
+176	0	eggshell/src/core/debuginfo.cpp
+14	0	eggshell/src/core/debuginfo.hpp
+610	0	eggshell/src/core/desktopentry.cpp
+319	0	eggshell/src/core/desktopentry.hpp
+68	0	eggshell/src/core/desktopentrymonitor.cpp
+32	0	eggshell/src/core/desktopentrymonitor.hpp
+23	0	eggshell/src/core/doc.hpp
+33	0	eggshell/src/core/easingcurve.cpp
+40	0	eggshell/src/core/easingcurve.hpp
+22	0	eggshell/src/core/elapsedtimer.cpp
+45	0	eggshell/src/core/elapsedtimer.hpp
+16	0	eggshell/src/core/enginecontext.hpp
+345	0	eggshell/src/core/generation.cpp
+100	0	eggshell/src/core/generation.hpp
+84	0	eggshell/src/core/iconimageprovider.cpp
+19	0	eggshell/src/core/iconimageprovider.hpp
+105	0	eggshell/src/core/iconprovider.cpp
+8	0	eggshell/src/core/iconprovider.hpp
+93	0	eggshell/src/core/imageprovider.cpp
+48	0	eggshell/src/core/imageprovider.hpp
+135	0	eggshell/src/core/incubator.cpp
+62	0	eggshell/src/core/incubator.hpp
+37	0	eggshell/src/core/instanceinfo.cpp
+45	0	eggshell/src/core/instanceinfo.hpp
+200	0	eggshell/src/core/lazyloader.cpp
+170	0	eggshell/src/core/lazyloader.hpp
+28	0	eggshell/src/core/logcat.hpp
+1056	0	eggshell/src/core/logging.cpp
+156	0	eggshell/src/core/logging.hpp
+190	0	eggshell/src/core/logging_p.hpp
+139	0	eggshell/src/core/logging_qtprivate.cpp
+47	0	eggshell/src/core/logging_qtprivate.hpp
+14	0	eggshell/src/core/model.cpp
+178	0	eggshell/src/core/model.hpp
+33	0	eggshell/src/core/module.md
+449	0	eggshell/src/core/paths.cpp
+78	0	eggshell/src/core/paths.hpp
+24	0	eggshell/src/core/persistentprops.cpp
+57	0	eggshell/src/core/persistentprops.hpp
+321	0	eggshell/src/core/platformmenu.cpp
+63	0	eggshell/src/core/platformmenu.hpp
+19	0	eggshell/src/core/platformmenu_p.hpp
+54	0	eggshell/src/core/plugin.cpp
+40	0	eggshell/src/core/plugin.hpp
+385	0	eggshell/src/core/popupanchor.cpp
+218	0	eggshell/src/core/popupanchor.hpp
+363	0	eggshell/src/core/qmlglobal.cpp
+316	0	eggshell/src/core/qmlglobal.hpp
+165	0	eggshell/src/core/qmlscreen.cpp
+87	0	eggshell/src/core/qmlscreen.hpp
+131	0	eggshell/src/core/qsintercept.cpp
+78	0	eggshell/src/core/qsintercept.hpp
+110	0	eggshell/src/core/qsmenu.cpp
+163	0	eggshell/src/core/qsmenu.hpp
+125	0	eggshell/src/core/qsmenuanchor.cpp
+86	0	eggshell/src/core/qsmenuanchor.hpp
+307	0	eggshell/src/core/region.cpp
+201	0	eggshell/src/core/region.hpp
+146	0	eggshell/src/core/reload.cpp
+141	0	eggshell/src/core/reload.hpp
+163	0	eggshell/src/core/retainable.cpp
+162	0	eggshell/src/core/retainable.hpp
+169	0	eggshell/src/core/ringbuf.hpp
+215	0	eggshell/src/core/rootwrapper.cpp
+34	0	eggshell/src/core/rootwrapper.hpp
+379	0	eggshell/src/core/scan.cpp
+48	0	eggshell/src/core/scan.hpp
+39	0	eggshell/src/core/scanenv.cpp
+21	0	eggshell/src/core/scanenv.hpp
+265	0	eggshell/src/core/scriptmodel.cpp
+141	0	eggshell/src/core/scriptmodel.hpp
+7	0	eggshell/src/core/shell.cpp
+21	0	eggshell/src/core/shell.hpp
+53	0	eggshell/src/core/singleton.cpp
+32	0	eggshell/src/core/singleton.hpp
+173	0	eggshell/src/core/stacklist.hpp
+98	0	eggshell/src/core/streamreader.cpp
+26	0	eggshell/src/core/streamreader.hpp
+11	0	eggshell/src/core/test/CMakeLists.txt
+47	0	eggshell/src/core/test/objectmodel.cpp
+12	0	eggshell/src/core/test/objectmodel.hpp
+0	0	eggshell/src/core/test/popupwindow.hpp
+125	0	eggshell/src/core/test/ringbuf.cpp
+27	0	eggshell/src/core/test/ringbuf.hpp
+283	0	eggshell/src/core/test/scriptmodel.cpp
+64	0	eggshell/src/core/test/scriptmodel.hpp
+92	0	eggshell/src/core/test/stacklist.cpp
+15	0	eggshell/src/core/test/stacklist.hpp
+105	0	eggshell/src/core/test/transformwatcher.cpp
+14	0	eggshell/src/core/test/transformwatcher.hpp
+245	0	eggshell/src/core/toolsupport.cpp
+22	0	eggshell/src/core/toolsupport.hpp
+183	0	eggshell/src/core/transformwatcher.cpp
+87	0	eggshell/src/core/transformwatcher.hpp
+26	0	eggshell/src/core/types.cpp
+101	0	eggshell/src/core/types.hpp
+273	0	eggshell/src/core/util.hpp
+214	0	eggshell/src/core/variants.cpp
+83	0	eggshell/src/core/variants.hpp
+44	0	eggshell/src/dbus/CMakeLists.txt
+61	0	eggshell/src/dbus/bus.cpp
+18	0	eggshell/src/dbus/bus.hpp
+10	0	eggshell/src/dbus/dbus_objectmanager_types.hpp
+35	0	eggshell/src/dbus/dbusmenu/CMakeLists.txt
+68	0	eggshell/src/dbus/dbusmenu/com.canonical.dbusmenu.xml
+92	0	eggshell/src/dbus/dbusmenu/dbus_menu_types.cpp
+47	0	eggshell/src/dbus/dbusmenu/dbus_menu_types.hpp
+580	0	eggshell/src/dbus/dbusmenu/dbusmenu.cpp
+196	0	eggshell/src/dbus/dbusmenu/dbusmenu.hpp
+4	0	eggshell/src/dbus/dbusmenu/module.md
+87	0	eggshell/src/dbus/objectmanager.cpp
+37	0	eggshell/src/dbus/objectmanager.hpp
+18	0	eggshell/src/dbus/org.freedesktop.DBus.ObjectManager.xml
+26	0	eggshell/src/dbus/org.freedesktop.DBus.Properties.xml
+344	0	eggshell/src/dbus/properties.cpp
+337	0	eggshell/src/dbus/properties.hpp
+7	0	eggshell/src/debug/CMakeLists.txt
+82	0	eggshell/src/debug/lint.cpp
+11	0	eggshell/src/debug/lint.hpp
+34	0	eggshell/src/io/CMakeLists.txt
+53	0	eggshell/src/io/FileView.qml
+137	0	eggshell/src/io/datastream.cpp
+129	0	eggshell/src/io/datastream.hpp
+704	0	eggshell/src/io/fileview.cpp
+457	0	eggshell/src/io/fileview.hpp
+132	0	eggshell/src/io/ipc.cpp
+81	0	eggshell/src/io/ipc.hpp
+416	0	eggshell/src/io/ipccomm.cpp
+101	0	eggshell/src/io/ipccomm.hpp
+486	0	eggshell/src/io/ipchandler.cpp
+313	0	eggshell/src/io/ipchandler.hpp
+299	0	eggshell/src/io/jsonadapter.cpp
+117	0	eggshell/src/io/jsonadapter.hpp
+11	0	eggshell/src/io/module.md
+0	0	eggshell/src/io/plugin.cpp
+319	0	eggshell/src/io/process.cpp
+259	0	eggshell/src/io/process.hpp
+37	0	eggshell/src/io/processcore.cpp
+69	0	eggshell/src/io/processcore.hpp
+233	0	eggshell/src/io/socket.cpp
+153	0	eggshell/src/io/socket.hpp
+8	0	eggshell/src/io/test/CMakeLists.txt
+106	0	eggshell/src/io/test/datastream.cpp
+13	0	eggshell/src/io/test/datastream.hpp
+47	0	eggshell/src/io/test/process.cpp
+12	0	eggshell/src/io/test/process.hpp
+9	0	eggshell/src/ipc/CMakeLists.txt
+144	0	eggshell/src/ipc/ipc.cpp
+225	0	eggshell/src/ipc/ipc.hpp
+22	0	eggshell/src/ipc/ipccommand.hpp
+23	0	eggshell/src/launch/CMakeLists.txt
+601	0	eggshell/src/launch/command.cpp
+256	0	eggshell/src/launch/launch.cpp
+116	0	eggshell/src/launch/launch_p.hpp
+70	0	eggshell/src/launch/main.cpp
+7	0	eggshell/src/launch/main.hpp
+282	0	eggshell/src/launch/parsecommand.cpp
+3	0	eggshell/src/main.cpp
+23	0	eggshell/src/services/CMakeLists.txt
+45	0	eggshell/src/services/mpris/CMakeLists.txt
+7	0	eggshell/src/services/mpris/module.md
+24	0	eggshell/src/services/mpris/org.mpris.MediaPlayer2.Player.xml
+6	0	eggshell/src/services/mpris/org.mpris.MediaPlayer2.xml
+501	0	eggshell/src/services/mpris/player.cpp
+504	0	eggshell/src/services/mpris/player.hpp
+117	0	eggshell/src/services/mpris/watcher.cpp
+59	0	eggshell/src/services/mpris/watcher.hpp
+31	0	eggshell/src/services/notifications/CMakeLists.txt
+74	0	eggshell/src/services/notifications/dbusimage.cpp
+42	0	eggshell/src/services/notifications/dbusimage.hpp
+4	0	eggshell/src/services/notifications/module.md
+247	0	eggshell/src/services/notifications/notification.cpp
+276	0	eggshell/src/services/notifications/notification.hpp
+51	0	eggshell/src/services/notifications/org.freedesktop.Notifications.xml
+150	0	eggshell/src/services/notifications/qml.cpp
+143	0	eggshell/src/services/notifications/qml.hpp
+222	0	eggshell/src/services/notifications/server.cpp
+81	0	eggshell/src/services/notifications/server.hpp
+23	0	eggshell/src/services/pam/CMakeLists.txt
+133	0	eggshell/src/services/pam/conversation.cpp
+100	0	eggshell/src/services/pam/conversation.hpp
+69	0	eggshell/src/services/pam/ipc.cpp
+43	0	eggshell/src/services/pam/ipc.hpp
+67	0	eggshell/src/services/pam/module.md
+236	0	eggshell/src/services/pam/qml.cpp
+137	0	eggshell/src/services/pam/qml.hpp
+206	0	eggshell/src/services/pam/subprocess.cpp
+31	0	eggshell/src/services/pam/subprocess.hpp
+34	0	eggshell/src/services/pipewire/CMakeLists.txt
+145	0	eggshell/src/services/pipewire/connection.cpp
+46	0	eggshell/src/services/pipewire/connection.hpp
+169	0	eggshell/src/services/pipewire/core.cpp
+72	0	eggshell/src/services/pipewire/core.hpp
+391	0	eggshell/src/services/pipewire/defaults.cpp
+83	0	eggshell/src/services/pipewire/defaults.hpp
+239	0	eggshell/src/services/pipewire/device.cpp
+66	0	eggshell/src/services/pipewire/device.hpp
+187	0	eggshell/src/services/pipewire/link.cpp
+100	0	eggshell/src/services/pipewire/link.hpp
+77	0	eggshell/src/services/pipewire/metadata.cpp
+41	0	eggshell/src/services/pipewire/metadata.hpp
+9	0	eggshell/src/services/pipewire/module.md
+650	0	eggshell/src/services/pipewire/node.cpp
+275	0	eggshell/src/services/pipewire/node.hpp
+425	0	eggshell/src/services/pipewire/peak.cpp
+87	0	eggshell/src/services/pipewire/peak.hpp
+479	0	eggshell/src/services/pipewire/qml.cpp
+463	0	eggshell/src/services/pipewire/qml.hpp
+283	0	eggshell/src/services/pipewire/registry.cpp
+172	0	eggshell/src/services/pipewire/registry.hpp
+54	0	eggshell/src/services/status_notifier/CMakeLists.txt
+123	0	eggshell/src/services/status_notifier/dbus_item_types.cpp
+37	0	eggshell/src/services/status_notifier/dbus_item_types.hpp
+193	0	eggshell/src/services/status_notifier/host.cpp
+50	0	eggshell/src/services/status_notifier/host.hpp
+380	0	eggshell/src/services/status_notifier/item.cpp
+234	0	eggshell/src/services/status_notifier/item.hpp
+4	0	eggshell/src/services/status_notifier/module.md
+54	0	eggshell/src/services/status_notifier/org.kde.StatusNotifierItem.xml
+23	0	eggshell/src/services/status_notifier/org.kde.StatusNotifierWatcher.xml
+35	0	eggshell/src/services/status_notifier/qml.cpp
+38	0	eggshell/src/services/status_notifier/qml.hpp
+177	0	eggshell/src/services/status_notifier/watcher.cpp
+63	0	eggshell/src/services/status_notifier/watcher.hpp
+45	0	eggshell/src/services/upower/CMakeLists.txt
+184	0	eggshell/src/services/upower/core.cpp
+97	0	eggshell/src/services/upower/core.hpp
+140	0	eggshell/src/services/upower/device.cpp
+259	0	eggshell/src/services/upower/device.hpp
+8	0	eggshell/src/services/upower/module.md
+16	0	eggshell/src/services/upower/org.freedesktop.UPower.Device.xml
+17	0	eggshell/src/services/upower/org.freedesktop.UPower.xml
+226	0	eggshell/src/services/upower/powerprofiles.cpp
+237	0	eggshell/src/services/upower/powerprofiles.hpp
+18	0	eggshell/src/ui/CMakeLists.txt
+256	0	eggshell/src/ui/ReloadPopup.qml
+82	0	eggshell/src/ui/Tooltip.qml
+58	0	eggshell/src/ui/reload_popup.cpp
+39	0	eggshell/src/ui/reload_popup.hpp
+40	0	eggshell/src/widgets/CMakeLists.txt
+92	0	eggshell/src/widgets/ClippingRectangle.qml
+63	0	eggshell/src/widgets/ClippingWrapperRectangle.qml
+7	0	eggshell/src/widgets/ClippingWrapperRectangleInternal.qml
+67	0	eggshell/src/widgets/IconImage.qml
+72	0	eggshell/src/widgets/WrapperItem.qml
+60	0	eggshell/src/widgets/WrapperMouseArea.qml
+71	0	eggshell/src/widgets/WrapperRectangle.qml
+1	0	eggshell/src/widgets/cliprect.cpp
+20	0	eggshell/src/widgets/cliprect.hpp
+149	0	eggshell/src/widgets/marginwrapper.cpp
+210	0	eggshell/src/widgets/marginwrapper.hpp
+17	0	eggshell/src/widgets/module.md
+41	0	eggshell/src/widgets/shaders/cliprect.frag
+175	0	eggshell/src/widgets/test/manual/marginwrapper.qml
+146	0	eggshell/src/widgets/wrapper.cpp
+152	0	eggshell/src/widgets/wrapper.hpp
+35	0	eggshell/src/window/CMakeLists.txt
+254	0	eggshell/src/window/floatingwindow.cpp
+156	0	eggshell/src/window/floatingwindow.hpp
+25	0	eggshell/src/window/init.cpp
+1	0	eggshell/src/window/panelinterface.cpp
+158	0	eggshell/src/window/panelinterface.hpp
+147	0	eggshell/src/window/popupwindow.cpp
+153	0	eggshell/src/window/popupwindow.hpp
+673	0	eggshell/src/window/proxywindow.cpp
+298	0	eggshell/src/window/proxywindow.hpp
+8	0	eggshell/src/window/test/CMakeLists.txt
+151	0	eggshell/src/window/test/manual/panel.qml
+42	0	eggshell/src/window/test/manual/parentwindow.qml
+181	0	eggshell/src/window/test/popupwindow.cpp
+18	0	eggshell/src/window/test/popupwindow.hpp
+101	0	eggshell/src/window/test/windowattached.cpp
+15	0	eggshell/src/window/test/windowattached.hpp
+166	0	eggshell/src/window/windowinterface.cpp
+307	0	eggshell/src/window/windowinterface.hpp
+20	0	eggshell/src/windowmanager/CMakeLists.txt
+10	0	eggshell/src/windowmanager/module.md
+30	0	eggshell/src/windowmanager/screenprojection.cpp
+34	0	eggshell/src/windowmanager/screenprojection.hpp
+86	0	eggshell/src/windowmanager/test/manual/WorkspaceDelegate.qml
+45	0	eggshell/src/windowmanager/test/manual/screenproj.qml
+46	0	eggshell/src/windowmanager/test/manual/workspaces.qml
+43	0	eggshell/src/windowmanager/windowmanager.cpp
+91	0	eggshell/src/windowmanager/windowmanager.hpp
+51	0	eggshell/src/windowmanager/windowset.cpp
+171	0	eggshell/src/windowmanager/windowset.hpp
+23	0	eggshell/src/x11/CMakeLists.txt
+33	0	eggshell/src/x11/init.cpp
+453	0	eggshell/src/x11/panel_window.cpp
+163	0	eggshell/src/x11/panel_window.hpp
+57	0	eggshell/src/x11/util.cpp
+30	0	eggshell/src/x11/util.hpp
+-	-	eggshell/v0.3.1.zip
+0	0	{slock => eggy}/LICENSE
+46	0	eggy/Makefile
+25	0	eggy/README
+0	0	{slock => eggy}/arg.h
+0	0	{slock => eggy}/config.def.h
+0	0	{slock => eggy}/config.h
+2	2	{slock => eggy}/config.mk
+29	0	eggy/cool
+-	-	eggy/eggy
+7	5	slock/slock.1 => eggy/eggy.1
+31	31	slock/slock.c => eggy/eggy.c
+-	-	eggy/eggy.o
+0	0	{slock => eggy}/explicit_bzero.c
+-	-	{slock => eggy}/explicit_bzero.o
+1	0	eggy/pipewire
+-	-	eggy/slock
+0	0	{slock => eggy}/slock-dwmlogoandblurscreen-1.0.diff
+0	0	{slock => eggy}/slock-message-20191002-b46028b.diff
+0	0	{slock => eggy}/slock-user-1.5.diff
+0	0	{slock => eggy}/slock.1.orig
+-	-	eggy/slock.o
+0	0	{slock => eggy}/util.h
+0	46	slock/Makefile
+0	24	slock/README
+0	15	slock/config.def.h.rej
+-	-	slock/slock
+-	-	slock/slock.o
+0	0	{dwm => sryup}/LICENSE
+45	0	sryup/Makefile
+49	0	sryup/README
+2	2	{dwm => sryup}/config.def.h
+2	2	{dwm => sryup}/config.h
+1	1	{dwm => sryup}/config.mk
+0	0	{dwm => sryup}/drw.c
+0	0	{dwm => sryup}/drw.h
+-	-	{dwm => sryup}/drw.o
+-	-	sryup/dwm
+-	-	sryup/dwm.o
+0	0	{dwm => sryup}/flextile.h
+-	-	sryup/sryup
+17	13	dwm/dwm.1 => sryup/sryup.1
+9	9	dwm/dwm.c => sryup/sryup.c
+-	-	sryup/sryup.o
+-	-	dwm/dwm.png => sryup/sryup.png
+0	0	{dwm => sryup}/transient.c
+0	0	{dwm => sryup}/util.c
+0	0	{dwm => sryup}/util.h
+-	-	{dwm => sryup}/util.o
+0	0	{dwm => sryup}/vanitygaps.c
+0	52	st/Makefile
+0	34	st/README
+-	-	st/st
+-	-	st/x.o
+
+================================================================
+5159cda99feb8b5842ccf013a9af077806d40b40
+still havent finished the shell, but desktop backend :)
+----------------------------------------------------------------
+1	0	desktop-portal/xdg-desktop-portal-pancake-lizard/.gitignore
+25	0	desktop-portal/xdg-desktop-portal-pancake-lizard/LICENSE
+292	0	desktop-portal/xdg-desktop-portal-pancake-lizard/README.md
+3	0	desktop-portal/xdg-desktop-portal-pancake-lizard/data/org.freedesktop.impl.portal.desktop.pancake-lizard.service
+3	0	desktop-portal/xdg-desktop-portal-pancake-lizard/data/pancake-lizard.portal
+29	0	desktop-portal/xdg-desktop-portal-pancake-lizard/meson.build
+646	0	desktop-portal/xdg-desktop-portal-pancake-lizard/src/main.c
+44	0	desktop-portal/xdg-desktop-portal-pancake-lizard/src/open-uri-impl.xml
+
+================================================================
+28b8e12f7d6195e5f74afadb551bb387c612495b
+almost done with shell! windowmanager needs a feeew more edits to get it to work.
+----------------------------------------------------------------
+8	135	eggshell/BUILD.md
+1	1	eggshell/CONTRIBUTING.md
+3	3	eggshell/HACKING.md
+1	1	eggshell/Justfile
+15	5	eggshell/README.md
+2	2	eggshell/assets/{org.quickshell.desktop => eggshell.desktop}
+0	0	eggshell/assets/{quickshell.svg => eggshell.svg}
+0	1	eggshell/src/CMakeLists.txt
+1	1	eggshell/src/core/CMakeLists.txt
+1	1	eggshell/src/core/logging.cpp
+2	2	eggshell/src/core/paths.cpp
+5	5	eggshell/src/core/platformmenu.cpp
+1	1	eggshell/src/core/popupanchor.cpp
+17	17	eggshell/src/core/qmlglobal.hpp
+2	2	eggshell/src/core/qsmenuanchor.cpp
+1	1	eggshell/src/dbus/dbusmenu/CMakeLists.txt
+1	1	eggshell/src/debug/CMakeLists.txt
+2	5	eggshell/src/io/CMakeLists.txt
+1	1	eggshell/src/io/fileview.hpp
+0	132	eggshell/src/io/ipc.cpp
+0	81	eggshell/src/io/ipc.hpp
+0	416	eggshell/src/io/ipccomm.cpp
+0	101	eggshell/src/io/ipccomm.hpp
+0	486	eggshell/src/io/ipchandler.cpp
+0	313	eggshell/src/io/ipchandler.hpp
+7	7	eggshell/src/io/process.hpp
+0	9	eggshell/src/ipc/CMakeLists.txt
+0	144	eggshell/src/ipc/ipc.cpp
+0	225	eggshell/src/ipc/ipc.hpp
+0	22	eggshell/src/ipc/ipccommand.hpp
+1	1	eggshell/src/launch/CMakeLists.txt
+10	60	eggshell/src/launch/command.cpp
+0	2	eggshell/src/launch/launch.cpp
+0	16	eggshell/src/launch/launch_p.hpp
+11	96	eggshell/src/launch/parsecommand.cpp
+1	1	eggshell/src/services/mpris/CMakeLists.txt
+1	1	eggshell/src/services/notifications/CMakeLists.txt
+1	1	eggshell/src/services/notifications/notification.hpp
+1	1	eggshell/src/services/notifications/qml.hpp
+1	1	eggshell/src/services/pam/CMakeLists.txt
+1	1	eggshell/src/services/pam/conversation.hpp
+1	1	eggshell/src/services/pipewire/CMakeLists.txt
+1	1	eggshell/src/services/pipewire/qml.hpp
+1	1	eggshell/src/services/status_notifier/CMakeLists.txt
+1	1	eggshell/src/services/status_notifier/qml.hpp
+1	1	eggshell/src/services/upower/CMakeLists.txt
+1	1	eggshell/src/ui/CMakeLists.txt
+1	1	eggshell/src/widgets/CMakeLists.txt
+1	1	eggshell/src/window/CMakeLists.txt
+1	1	eggshell/src/window/init.cpp
+0	4	eggshell/src/window/panelinterface.hpp
+0	3	eggshell/src/window/popupwindow.hpp
+1	1	eggshell/src/windowmanager/CMakeLists.txt
+82	0	shell-theme/shell.qml
+2	1	sryup/config.h
+-	-	sryup/sryup
+4	0	sryup/sryup.c
+-	-	sryup/sryup.o
+
+================================================================
+38427a18e4b7a65314bc487f44ff68dc70507785
+pancake-lizard... wow
+----------------------------------------------------------------
+1	0	pan
+
+================================================================
+32e091eb1b78685acdb41568f2c31b0f3a9a5756
+pancake-lizard... nuh uh
+----------------------------------------------------------------
+0	1	pan
+
+================================================================
+b9397630fea99574a5e74e6f7de7fa800d8e3250
+just a gitignore... thats it. deltarune tommorow
+----------------------------------------------------------------
+44	0	.gitignore
+
+================================================================
+c802eec9fe5c1eefac21809c3bf87ee86545581d
+OK I FIXED THE GITIGNORE OH GOD PLEASE TELL ME IT STILL WORKS
+----------------------------------------------------------------
+0	1	.gitignore
