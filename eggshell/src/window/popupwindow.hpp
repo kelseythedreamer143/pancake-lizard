@@ -81,9 +81,6 @@ class ProxyPopupWindow: public ProxyWindowBase {
 	///
 	/// > [!WARNING] Changes to this property while the window is open will only take
 	/// > effect after the window is hidden and shown again.
-	///
-	/// > [!NOTE] Under Hyprland, @@Quickshell.Hyprland.HyprlandFocusGrab provides more advanced
-	/// > functionality such as detecting clicks outside without closing the popup.
 	Q_PROPERTY(bool grabFocus READ default WRITE default NOTIFY grabFocusChanged BINDABLE bindableGrabFocus);
 	/// The screen that the window currently occupies.
 	///

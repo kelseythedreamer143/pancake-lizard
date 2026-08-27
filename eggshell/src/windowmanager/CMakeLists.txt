@@ -17,4 +17,4 @@ install_qml_module(quickshell-windowmanager)
 qs_module_pch(quickshell-windowmanager SET large)
 
 target_link_libraries(quickshell-windowmanager PRIVATE Qt::Quick)
-target_link_libraries(quickshell PRIVATE quickshell-windowmanagerplugin)
+target_link_libraries(eggshell PRIVATE quickshell-windowmanagerplugin)

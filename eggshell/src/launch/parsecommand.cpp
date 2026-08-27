@@ -21,15 +21,15 @@ int parseCommand(int argc, char** argv, CommandState& state) {
 		auto* group =
 		    cmd->add_option_group("Config Selection")
 		        ->description(
-		            "Quickshell detects configurations as named directories under each XDG config "
-		            "directory as `<xdg dir>/quickshell/<config name>/shell.qml`.\n\n"
-		            "If `<xdg dir>/quickshell/shell.qml` exists, it will be registered as the "
+		        "Eggshell detects configurations as named directories under each XDG config "
+		            "directory as `<xdg dir>/eggshell/<config name>/shell.qml`.\n\n"
+		            "If `<xdg dir>/eggshell/shell.qml` exists, it will be registered as the "
 		            "'default' configuration, and no subdirectories will be considered. "
 		            "If --config is not passed, 'default' will be assumed.\n\n"
 		            "Alternatively, a config can be selected by path with --path.\n\n"
 		            "Examples:\n"
-		            "- `~/.config/quickshell/shell.qml` can be run with `qs`\n"
-		            "- `/etc/xdg/quickshell/myconfig/shell.qml` can be run with `qs -c myconfig`\n"
+		            "- `~/.config/eggshell/shell.qml` can be run with `qs`\n"
+		            "- `/etc/xdg/eggshell/myconfig/shell.qml` can be run with `qs -c myconfig`\n"
 		            "- `~/myshell/shell.qml` can be run with `qs -p ~/myshell`\n"
 		            "- `~/myshell/randomfile.qml` can be run with `qs -p ~/myshell/randomfile.qml`"
 		        );
@@ -39,15 +39,15 @@ int parseCommand(int argc, char** argv, CommandState& state) {
 		                 ->envname("QS_CONFIG_PATH");
 
 		group->add_option("-c,--config", state.config.name)
-		    ->description("Name of a quickshell configuration to run.")
+		    ->description("Name of an eggshell configuration to run.")
 		    ->envname("QS_CONFIG_NAME")
 		    ->excludes(path);
 
 		group->add_option("-m,--manifest", state.config.manifest)
 		    ->description(
-		        "[DEPRECATED] Path to a quickshell manifest.\n"
+		        "[DEPRECATED] Path to an eggshell manifest.\n"
 		        "If a manifest is specified, configs named by -c will point to its entries.\n"
-		        "Defaults to $XDG_CONFIG_HOME/quickshell/manifest.conf"
+		        "Defaults to $XDG_CONFIG_HOME/eggshell/manifest.conf"
 		    )
 		    ->envname("QS_MANIFEST")
 		    ->excludes(path);
@@ -137,7 +137,7 @@ int parseCommand(int argc, char** argv, CommandState& state) {
 		cli->add_option_group("")->add_flag("--private-check-compat", state.misc.checkCompat);
 
 		cli->add_flag("-V,--version", state.misc.printVersion)
-		    ->description("Print quickshell's version and exit.");
+		    ->description("Print eggshell's version and exit.");
 
 		cli->add_flag("-n,--no-duplicate", state.misc.noDuplicate)
 		    ->description("Exit immediately if another instance of the given config is running.");
@@ -147,7 +147,7 @@ int parseCommand(int argc, char** argv, CommandState& state) {
 	}
 
 	{
-		auto* sub = cli->add_subcommand("log", "Print quickshell logs.");
+		auto* sub = cli->add_subcommand("log", "Print eggshell logs.");
 
 		auto* file = sub->add_option("file", state.log.file, "Log file to read.");
 
@@ -169,7 +169,7 @@ int parseCommand(int argc, char** argv, CommandState& state) {
 	}
 
 	{
-		auto* sub = cli->add_subcommand("list", "List running quickshell instances.");
+		auto* sub = cli->add_subcommand("list", "List running eggshell instances.");
 
 		auto* all = sub->add_flag("-a,--all", state.instance.all)
 		                ->description(
@@ -187,91 +187,6 @@ int parseCommand(int argc, char** argv, CommandState& state) {
 		addLoggingOptions(sub, false, true);
 
 		state.subcommand.list = sub;
-	}
-
-	{
-		auto* sub = cli->add_subcommand("kill", "Kill quickshell instances.");
-		//sub->add_flag("-a,--all", "Kill all matching instances instead of just one.");
-		auto* instance = addInstanceSelection(sub);
-		addConfigSelection(sub, true)->excludes(instance);
-		addLoggingOptions(sub, false, true);
-
-		state.subcommand.kill = sub;
-	}
-
-	{
-		auto* sub = cli->add_subcommand("ipc", "Communicate with other Quickshell instances.")
-		                ->require_subcommand();
-		state.ipc.ipc = sub;
-
-		auto* instance = addInstanceSelection(sub);
-		addConfigSelection(sub, true)->excludes(instance);
-		addLoggingOptions(sub, false, true);
-
-		{
-			auto* show = sub->add_subcommand("show", "Print information about available IPC targets.");
-			state.ipc.show = show;
-		}
-
-		{
-			auto* call = sub->add_subcommand("call", "Call an IpcHandler function.");
-			state.ipc.call = call;
-
-			call->add_option("target", state.ipc.target, "The target to message.");
-
-			call->add_option("function", state.ipc.name)
-			    ->description("The function to call in the target.");
-
-			call->add_option("arguments", state.ipc.arguments)
-			    ->description("Arguments to the called function.")
-			    ->allow_extra_args();
-		}
-
-		auto signalCmd = [&](std::string cmd, std::string desc) {
-			auto* scmd = sub->add_subcommand(std::move(cmd), std::move(desc));
-			scmd->add_option("target", state.ipc.target, "The target to listen on.");
-			scmd->add_option("signal", state.ipc.name, "The signal to listen for.");
-			return scmd;
-		};
-
-		state.ipc.wait = signalCmd("wait", "Wait for one IpcHandler signal.");
-		state.ipc.listen = signalCmd("listen", "Listen for IpcHandler signals.");
-
-		{
-			auto* prop =
-			    sub->add_subcommand("prop", "Manipulate IpcHandler properties.")->require_subcommand();
-
-			{
-				auto* get = prop->add_subcommand("get", "Read the value of a property.");
-				state.ipc.getprop = get;
-				get->add_option("target", state.ipc.target, "The target to read the property of.");
-				get->add_option("property", state.ipc.name)->description("The property to read.");
-			}
-		}
-	}
-
-	{
-		auto* sub = cli->add_subcommand("msg", "[DEPRECATED] Moved to `ipc call`.")->require_option();
-
-		sub->add_option("target", state.ipc.target, "The target to message.");
-
-		sub->add_option("function", state.ipc.name)->description("The function to call in the target.");
-
-		sub->add_option("arguments", state.ipc.arguments)
-		    ->description("Arguments to the called function.")
-		    ->allow_extra_args();
-
-		sub->add_flag("-s,--show", state.ipc.showOld)
-		    ->description(
-		        "Print information about a function or target if given, or all available "
-		        "targets if not."
-		    );
-
-		auto* instance = addInstanceSelection(sub);
-		addConfigSelection(sub, true)->excludes(instance);
-		addLoggingOptions(sub, false, true);
-
-		state.subcommand.msg = sub;
 	}
 
 	CLI11_PARSE(*cli, argc, argv);

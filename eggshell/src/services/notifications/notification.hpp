@@ -75,7 +75,7 @@ class Notification
 	/// Setting this property to false is equivalent to calling @@dismiss().
 	Q_PROPERTY(bool tracked READ isTracked WRITE setTracked NOTIFY trackedChanged);
 	/// If this notification was carried over from the last generation
-	/// when quickshell reloaded.
+	/// when eggshell reloaded.
 	///
 	/// Notifications from the last generation will only be emitted
 	/// if @@NotificationServer.keepOnReload is true.

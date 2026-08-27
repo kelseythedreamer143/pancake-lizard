@@ -8,12 +8,12 @@ flags when you need to wipe the build directory.
 The dependencies are also available as a nix shell or nix flake which we recommend
 using with nix-direnv.
 
-Quickshell uses `just` for common development command aliases.
+eggshell uses `just` for common development command aliases.
 
 Common aliases:
 - `just configure [<debug|release> [extra cmake args]]` (note that you must specify debug/release to specify extra args)
 - `just build` - runs the build, configuring if not configured already.
-- `just run [args]` - runs quickshell with the given arguments
+- `just run [args]` - runs eggshell with the given arguments
 - `just clean` - clean up build artifacts. `just clean build` is somewhat common.
 
 ### Formatting
@@ -185,7 +185,7 @@ You can run the tests using `just test` but you must enable them first
 using `-DBUILD_TESTING=ON`.
 
 ### Documentation
-Most of quickshell's documentation is automatically generated from the source code.
+Most of eggshell's documentation is automatically generated from the source code.
 You should annotate `Q_PROPERTY`s and `Q_INVOKABLE`s with doc comments. Note that the parser
 cannot handle random line breaks and will usually require you to disable clang-format if the
 lines are too long.

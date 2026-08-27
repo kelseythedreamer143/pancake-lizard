@@ -6,7 +6,7 @@
 namespace {
 
 class WindowPlugin: public QsEnginePlugin {
-	// _Window has to be registered before wayland or x11 modules, otherwise module overlays
+	// _Window has to be registered before x11 module, otherwise module overlays
 	// will apply in the wrong order.
 	QString name() override { return "window"; }
 

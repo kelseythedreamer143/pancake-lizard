@@ -40,7 +40,7 @@ class Process: public PostReloadHook {
 	/// one element.
 	/// Setting it to false will send SIGTERM. To immediately kill the process,
 	/// use @@signal() with SIGKILL. The process will be killed when
-	/// quickshell dies.
+	/// eggshell dies.
 	///
 	/// If you want to run the process in a loop, use the onRunningChanged signal handler
 	/// to restart the process.
@@ -51,8 +51,8 @@ class Process: public PostReloadHook {
 	/// }
 	/// ```
 	///
-	/// > [!NOTE] See @@startDetached() to prevent the process from being killed by Quickshell
-	/// > if Quickshell is killed or the configuration is reloaded.
+	/// > [!NOTE] See @@startDetached() to prevent the process from being killed by Eggshell
+	/// > if Eggshell is killed or the configuration is reloaded.
 	Q_PROPERTY(bool running READ isRunning WRITE setRunning NOTIFY runningChanged);
 	/// The process ID of the running process or `null` if @@running is false.
 	Q_PROPERTY(QVariant processId READ processId NOTIFY processIdChanged);
@@ -74,13 +74,13 @@ class Process: public PostReloadHook {
 	/// > [!INFO] You can use `["sh", "-c", <your command>]` to execute your command with
 	/// > the system shell.
 	Q_PROPERTY(QList<QString> command READ command WRITE setCommand NOTIFY commandChanged);
-	/// The working directory of the process. Defaults to [quickshell's working directory].
+	/// The working directory of the process. Defaults to [eggshell's working directory].
 	///
 	/// If the process is already running changing this property will affect the next
 	/// started process. If the property has been changed after starting a process it will
 	/// return the new value, not the one for the currently running process.
 	///
-	/// [quickshell's working directory]: ../../quickshell/quickshell#prop.workingDirectory
+	/// [eggshell's working directory]: ../../quickshell/quickshell#prop.workingDirectory
 	Q_PROPERTY(QString workingDirectory READ workingDirectory WRITE setWorkingDirectory NOTIFY workingDirectoryChanged);
 	/// Environment of the executed process.
 	///
@@ -182,10 +182,10 @@ public:
 	/// Writes to the process's stdin. Does nothing if @@running is false.
 	Q_INVOKABLE void write(const QString& data);
 
-	/// Launches an instance of the process detached from Quickshell.
+	/// Launches an instance of the process detached from Eggshell.
 	///
 	/// The subprocess will not be tracked, @@running will be false,
-	/// and the subprocess will not be killed by Quickshell.
+	/// and the subprocess will not be killed by Eggshell.
 	///
 	/// This function is equivalent to @@Quickshell.Quickshell.execDetached().
 	Q_INVOKABLE void startDetached();

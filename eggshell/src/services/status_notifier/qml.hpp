@@ -10,7 +10,7 @@
 #include "item.hpp"
 
 ///! System tray
-/// Referencing the SystemTray singleton will make quickshell start tracking
+/// Referencing the SystemTray singleton will make eggshell start tracking
 /// system tray contents, which are updated as the tray changes, and can be
 /// accessed via the @@items property.
 class SystemTray: public QObject {

@@ -119,7 +119,7 @@ class Pipewire: public QObject {
 	///
 	/// See @@defaultAudioSource for the current default source, regardless of preference.
 	Q_PROPERTY(qs::service::pipewire::PwNodeIface* preferredDefaultAudioSource READ defaultConfiguredAudioSource WRITE setDefaultConfiguredAudioSource NOTIFY defaultConfiguredAudioSourceChanged);
-	/// This property is true if quickshell has completed its initial sync with
+	/// This property is true if eggshell has completed its initial sync with
 	/// the pipewire server. If true, nodes, links and sync/source preferences will be
 	/// in a good state.
 	///

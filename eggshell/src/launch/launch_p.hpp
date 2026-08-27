@@ -70,29 +70,13 @@ struct CommandState {
 	} output;
 
 	struct {
-		CLI::App* ipc = nullptr;
-		CLI::App* show = nullptr;
-		CLI::App* call = nullptr;
-		CLI::App* getprop = nullptr;
-		CLI::App* wait = nullptr;
-		CLI::App* listen = nullptr;
-		bool showOld = false;
-		QStringOption target;
-		QStringOption name;
-		std::vector<QStringOption> arguments;
-	} ipc;
-
-	struct {
 		CLI::App* log = nullptr;
 		CLI::App* list = nullptr;
-		CLI::App* kill = nullptr;
-		CLI::App* msg = nullptr;
 	} subcommand;
 
 	struct {
 		bool checkCompat = false;
 		bool printVersion = false;
-		bool killAll = false;
 		bool noDuplicate = false;
 		bool daemonize = false;
 	} misc;

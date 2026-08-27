@@ -16,7 +16,7 @@ static const unsigned int gappiv = 10;
 static const unsigned int gappoh = 10;
 static const unsigned int gappov = 10;
 static int smartgaps = 0;
-static const int showbar = 1;
+static const int showbar = 0;
 static const int topbar = 1;
 static const char *fonts[] = { "monospace:size=10" };
 static const char dmenufont[] = "monospace:size=10";
@@ -84,6 +84,7 @@ static const Key keys[] = {
 	{ Mod4Mask, XK_space, spawn, {.v = dmenucmd } },
 	{ Mod4Mask|ShiftMask, XK_q, quit, {0} },
 	{ MODKEY|ShiftMask, XK_Delete, spawn, {.v = rebootcmd } },
+	{ MODKEY, XK_d, setlayout, {.v = &layouts[3]} },
 	{ MODKEY, XK_b, togglebar, {0} },
 	{ MODKEY, XK_j, focusstack, {.i = +1 } },
 	{ MODKEY, XK_k, focusstack, {.i = -1 } },

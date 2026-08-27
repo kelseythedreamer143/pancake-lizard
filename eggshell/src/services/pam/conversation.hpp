@@ -50,7 +50,7 @@ public:
 		/// Failed to try to authenticate the user.
 		/// This is not the same as the user failing to authenticate.
 		TryAuthFailed = 2,
-		/// An error occurred inside quickshell's pam interface.
+		/// An error occurred inside eggshell's pam interface.
 		InternalError = 3,
 	};
 	Q_ENUM(Enum);

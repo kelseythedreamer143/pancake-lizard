@@ -23,7 +23,6 @@
 #include "../core/paths.hpp"
 #include "../core/plugin.hpp"
 #include "../core/rootwrapper.hpp"
-#include "../ipc/ipc.hpp"
 #include "build.hpp"
 #include "launch_p.hpp"
 
@@ -240,7 +239,6 @@ int launch(const LaunchArgs& args, char** argv, QCoreApplication* coreApplicatio
 		QQuickWindow::setTextRenderType(QQuickWindow::NativeTextRendering);
 	}
 
-	qs::ipc::IpcServer::start();
 	QsPaths::instance()->createLock();
 
 	auto root = RootWrapper(args.configPath, shellId);

@@ -13,7 +13,7 @@ To ensure nobody's time is wasted, please follow the rules below.
   a human in the loop such as automated tooling and AI Agents are **strictly disallowed**. Accounts
   responsible for such contribution attempts **will be banned**.
 
-- Changes MUST respect Quickshell's license and the license of any source works. Changes including
+- Changes MUST respect eggshell's license and the license of any source works. Changes including
   code from any other works must disclose the source of the code, explain why it was used, and
   ensure the license is compatible.
 

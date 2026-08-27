@@ -28,13 +28,9 @@
 #include "../core/instanceinfo.hpp"
 #include "../core/logging.hpp"
 #include "../core/paths.hpp"
-#include "../io/ipccomm.hpp"
-#include "../ipc/ipc.hpp"
 #include "launch_p.hpp"
 
 namespace qs::launch {
-
-using qs::ipc::IpcClient;
 
 namespace {
 
@@ -53,7 +49,7 @@ QList<QString> configBaseDirs() {
 	configDirs.prepend(configHome);
 
 	for (auto& dir: configDirs) {
-		dir.append("/quickshell");
+		dir.append("/eggshell");
 	}
 
 	return configDirs;
@@ -91,7 +87,7 @@ int locateConfigFile(CommandState& cmd, QString& path) {
 			qWarning()
 			    << "Config manifests (manifest.conf) are deprecated and will be removed in a future "
 			       "release.";
-			qWarning() << "Consider using symlinks to a subfolder of quickshell's XDG config dirs.";
+			qWarning() << "Consider using symlinks to a subfolder of eggshell's XDG config dirs.";
 
 			auto file = QFile(manifestPath);
 			if (file.open(QIODevice::ReadOnly | QIODevice::Text)) {
@@ -427,44 +423,6 @@ int listInstances(CommandState& cmd) {
 	return 0;
 }
 
-int killInstances(CommandState& cmd) {
-	InstanceLockInfo instance;
-	auto r = selectInstance(cmd, &instance);
-	if (r != 0) return r;
-
-	return IpcClient::connect(instance.instance.instanceId, [&](IpcClient& client) {
-		client.kill();
-		qCInfo(logBare).noquote() << "Killed" << instance.instance.instanceId;
-	});
-}
-
-int ipcCommand(CommandState& cmd) {
-	InstanceLockInfo instance;
-	auto r = selectInstance(cmd, &instance);
-	if (r != 0) return r;
-
-	return IpcClient::connect(instance.instance.instanceId, [&](IpcClient& client) {
-		if (*cmd.ipc.show || cmd.ipc.showOld) {
-			return qs::io::ipc::comm::queryMetadata(&client, *cmd.ipc.target, *cmd.ipc.name);
-		} else if (*cmd.ipc.getprop) {
-			return qs::io::ipc::comm::getProperty(&client, *cmd.ipc.target, *cmd.ipc.name);
-		} else if (*cmd.ipc.wait) {
-			return qs::io::ipc::comm::listenToSignal(&client, *cmd.ipc.target, *cmd.ipc.name, true);
-		} else if (*cmd.ipc.listen) {
-			return qs::io::ipc::comm::listenToSignal(&client, *cmd.ipc.target, *cmd.ipc.name, false);
-		} else {
-			QVector<QString> arguments;
-			for (auto& arg: cmd.ipc.arguments) {
-				arguments += *arg;
-			}
-
-			return qs::io::ipc::comm::callFunction(&client, *cmd.ipc.target, *cmd.ipc.name, arguments);
-		}
-
-		return -1;
-	});
-}
-
 int launchFromCommand(CommandState& cmd, QCoreApplication* coreApplication) {
 	QString configPath;
 
@@ -498,10 +456,10 @@ int runCommand(int argc, char** argv, QCoreApplication* coreApplication) {
 
 	if (state.misc.checkCompat) {
 		if (strcmp(qVersion(), QT_VERSION_STR) != 0) {
-			QTextStream(stdout) << "\033[31mCOMPATIBILITY WARNING: Quickshell was built against Qt "
-			                    << QT_VERSION_STR << " but the system has updated to Qt " << qVersion()
-			                    << " without rebuilding the package. This is likely to cause crashes, so "
-			                       "you must rebuild the quickshell package.\n\033[0m";
+		QTextStream(stdout) << "\033[31mCOMPATIBILITY WARNING: Eggshell was built against Qt "
+		                    << QT_VERSION_STR << " but the system has updated to Qt " << qVersion()
+		                    << " without rebuilding the package. This is likely to cause crashes, so "
+		                       "you must rebuild the eggshell package.\n\033[0m";
 			return 1;
 		}
 
@@ -557,7 +515,7 @@ int runCommand(int argc, char** argv, QCoreApplication* coreApplication) {
 
 	if (state.misc.printVersion) {
 		if (state.log.verbosity == 0) {
-			qCInfo(logBare).noquote() << "Quickshell" << qs::debuginfo::qsVersion();
+			qCInfo(logBare).noquote() << "Eggshell" << qs::debuginfo::qsVersion();
 		} else {
 			qCInfo(logBare).noquote() << qs::debuginfo::combinedInfo();
 		}
@@ -565,16 +523,12 @@ int runCommand(int argc, char** argv, QCoreApplication* coreApplication) {
 		return readLogFile(state);
 	} else if (*state.subcommand.list) {
 		return listInstances(state);
-	} else if (*state.subcommand.kill) {
-		return killInstances(state);
-	} else if (*state.subcommand.msg || *state.ipc.ipc) {
-		return ipcCommand(state);
 	} else {
 		if (strcmp(qVersion(), QT_VERSION_STR) != 0) {
-			qWarning() << "\033[31mQuickshell was built against Qt" << QT_VERSION_STR
+			qWarning() << "\033[31mEggshell was built against Qt" << QT_VERSION_STR
 			           << "but the system has updated to Qt" << qVersion()
 			           << "without rebuilding the package. This is likely to cause crashes, so "
-			              "the quickshell package must be rebuilt.\n";
+			              "the eggshell package must be rebuilt.\n";
 		}
 
 		return launchFromCommand(state, coreApplication);
@@ -585,13 +539,9 @@ int runCommand(int argc, char** argv, QCoreApplication* coreApplication) {
 
 QString getDisplayConnection() {
 	// Doesn't actually have to match what qt picks, but will 99% of the time.
-	// Running quickshell under wayland in x11 mode doesn't really make any sense.
-	auto wlDisplay = qEnvironmentVariable("WAYLAND_DISPLAY");
 	auto xDisplay = qEnvironmentVariable("DISPLAY");
 
-	if (!wlDisplay.isEmpty()) {
-		return "wayland/" + wlDisplay;
-	} else if (!xDisplay.isEmpty()) {
+	if (!xDisplay.isEmpty()) {
 		return "x11/" + xDisplay;
 	} else {
 		return "unk";

@@ -20,11 +20,11 @@
 #include "instanceinfo.hpp"
 #include "qmlscreen.hpp"
 
-///! Accessor for some options under the Quickshell type.
+///! Accessor for some options under the Eggshell type.
 class QuickshellSettings: public QObject {
 	Q_OBJECT;
 	// clang-format off
-	/// Quickshell's working directory. Defaults to whereever quickshell was launched from.
+	/// Eggshell's working directory. Defaults to wherever eggshell was launched from.
 	Q_PROPERTY(QString workingDirectory READ workingDirectory WRITE setWorkingDirectory NOTIFY workingDirectoryChanged);
 	/// If true then the configuration will be reloaded whenever any files change.
 	/// Defaults to true.
@@ -82,9 +82,9 @@ signals:
 class QuickshellGlobal: public QObject {
 	Q_OBJECT;
 	// clang-format off
-	/// Quickshell's process id.
+	/// Eggshell's process id.
 	Q_PROPERTY(qint32 processId READ processId CONSTANT);
-	/// A unique identifier for this Quickshell instance
+	/// A unique identifier for this Eggshell instance
 	Q_PROPERTY(QString instanceId READ instanceId CONSTANT)
 	/// The shell ID, used to differentiate between different shell configurations.
 	///
@@ -93,11 +93,11 @@ class QuickshellGlobal: public QObject {
 	Q_PROPERTY(QString shellId READ shellId CONSTANT)
 	/// The desktop application ID.
 	///
-	/// Defaults to `org.quickshell`.
+	/// Defaults to `org.eggshell`.
 	/// Can be overridden with `//@ pragma AppId <id>` in the root qml file
 	/// or the `QS_APP_ID` environment variable.
 	Q_PROPERTY(QString appId READ appId CONSTANT)
-	/// The time at which this Quickshell instance was launched.
+	/// The time at which this Eggshell instance was launched.
 	Q_PROPERTY(QDateTime launchTime READ launchTime CONSTANT)
 	/// All currently connected screens.
 	///
@@ -129,32 +129,32 @@ class QuickshellGlobal: public QObject {
 	Q_PROPERTY(QString configDir READ configDir CONSTANT);
 	/// > [!WARNING] Deprecated: Renamed to @@shellDir for consistency.
 	Q_PROPERTY(QString shellRoot READ shellRoot CONSTANT);
-	/// Quickshell's working directory. Defaults to whereever quickshell was launched from.
+	/// Eggshell's working directory. Defaults to wherever eggshell was launched from.
 	Q_PROPERTY(QString workingDirectory READ workingDirectory WRITE setWorkingDirectory NOTIFY workingDirectoryChanged);
 	/// If true then the configuration will be reloaded whenever any files change.
 	/// Defaults to true.
 	Q_PROPERTY(bool watchFiles READ watchFiles WRITE setWatchFiles NOTIFY watchFilesChanged);
 	/// The system clipboard.
 	///
-	/// > [!WARNING] Under wayland the clipboard will be empty unless a quickshell window is focused.
+	/// > [!WARNING] The clipboard will be empty unless an eggshell window is focused.
 	Q_PROPERTY(QString clipboardText READ clipboardText WRITE setClipboardText NOTIFY clipboardTextChanged);
 	/// The per-shell data directory.
 	///
-	/// Usually `~/.local/share/quickshell/by-shell/<shell-id>`
+	/// Usually `~/.local/share/eggshell/by-shell/<shell-id>`
 	///
 	/// Can be overridden using `//@ pragma DataDir $BASE/path` in the root qml file, where `$BASE`
 	/// corresponds to `$XDG_DATA_HOME` (usually `~/.local/share`).
 	Q_PROPERTY(QString dataDir READ dataDir CONSTANT);
 	/// The per-shell state directory.
 	///
-	/// Usually `~/.local/state/quickshell/by-shell/<shell-id>`
+	/// Usually `~/.local/state/eggshell/by-shell/<shell-id>`
 	///
 	/// Can be overridden using `//@ pragma StateDir $BASE/path` in the root qml file, where `$BASE`
 	/// corresponds to `$XDG_STATE_HOME` (usually `~/.local/state`).
 	Q_PROPERTY(QString stateDir READ stateDir CONSTANT);
 	/// The per-shell cache directory.
 	///
-	/// Usually `~/.cache/quickshell/by-shell/<shell-id>`
+	/// Usually `~/.cache/eggshell/by-shell/<shell-id>`
 	///
 	/// Can be overridden using `//@ pragma CacheDir $BASE/path` in the root qml file, where `$BASE`
 	/// corresponds to `$XDG_CACHE_HOME` (usually `~/.cache`).
@@ -174,7 +174,7 @@ public:
 
 	/// Reload the shell.
 	///
-	/// `hard` - perform a hard reload. If this is false, Quickshell will attempt to reuse windows
+	/// `hard` - perform a hard reload. If this is false, Eggshell will attempt to reuse windows
 	/// that already exist. If true windows will be recreated.
 	///
 	/// See @@Reloadable for more information on what can be reloaded and how.
@@ -185,7 +185,7 @@ public:
 
 	// MUST be before execDetached(ctx) or the other will be called with a default constructed obj.
 	QSDOC_HIDE Q_INVOKABLE static void execDetached(QList<QString> command);
-	/// Launch a process detached from Quickshell.
+	/// Launch a process detached from Eggshell.
 	///
 	/// The context parameter can either be a list of command arguments or a JS object with the following fields:
 	/// - `command`: A list containing the command and all its arguments. See @@Quickshell.Io.Process.command.
@@ -239,12 +239,12 @@ public:
 	///
 	/// The popup can also be blocked by setting `QS_NO_RELOAD_POPUP=1`.
 	Q_INVOKABLE void inhibitReloadPopup() { this->mInhibitReloadPopup = true; }
-	/// Check if Quickshell's version is at least `major.minor` and the listed
-	/// unreleased features are available. If Quickshell is newer than the given version
+	/// Check if Eggshell's version is at least `major.minor` and the listed
+	/// unreleased features are available. If Eggshell is newer than the given version
 	/// it is assumed that all unreleased features are present. The unreleased feature list
 	/// may be omitted.
 	///
-	/// > [!NOTE] You can version gate code blocks using Quickshell's preprocessor which
+	/// > [!NOTE] You can version gate code blocks using Eggshell's preprocessor which
 	/// > has the same function available.
 	/// >
 	/// > ```qml
@@ -256,7 +256,7 @@ public:
 	Q_INVOKABLE static bool hasVersion(qint32 major, qint32 minor);
 	/// Check if Qt's version is at least `major.minor`.
 	///
-	/// > [!NOTE] You can version gate code blocks using Quickshell's preprocessor which
+	/// > [!NOTE] You can version gate code blocks using Eggshell's preprocessor which
 	/// > has the same function available.
 	/// >
 	/// > ```qml

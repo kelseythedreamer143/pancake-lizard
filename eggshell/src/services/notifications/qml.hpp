@@ -24,7 +24,7 @@ namespace qs::service::notifications {
 class NotificationServerQml: public PostReloadHook {
 	Q_OBJECT;
 	// clang-format off
-	/// If notifications should be re-emitted when quickshell reloads. Defaults to true.
+	/// If notifications should be re-emitted when eggshell reloads. Defaults to true.
 	///
 	/// The @@Notification.lastGeneration flag will be
 	/// set on notifications from the prior generation for further filtering/handling.
