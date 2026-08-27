@@ -1,0 +1,44 @@
+# Compiled binaries
+batter/batter
+batter/dmenu
+batter/stest
+
+blueberry/blueberry
+blueberry/st
+
+eggy/eggy
+eggy/slock
+
+sryup/sryup
+sryup/dwm
+sryup/sryup
+
+# Object / LLVM IR files
+*.o
+*.obj
+
+# Generic build directories
+build/
+_build/
+cmake-build-*/
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+install_manifest.txt
+Makefile
+
+# Ninja
+.ninja_deps
+.ninja_log
+build.ninja
+
+# Compilation databases
+compile_commands.json
+
+# Temporary/editor files
+*~
+*.swp
+*.swo
+.#*
