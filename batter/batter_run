@@ -1,2 +1,0 @@
-#!/bin/sh
-batter_path | batter "$@" | ${SHELL:-"/bin/sh"} &

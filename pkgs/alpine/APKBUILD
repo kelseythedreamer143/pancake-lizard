@@ -1,0 +1,45 @@
+# Maintainer: Pancake-Lizard Team <team@pancake-lizard.org>
+pkgname=pancake-lizard
+pkgver=0.1
+pkgrel=0
+pkgdesc="LuaJIT-first desktop environment"
+url="https://github.com/pancake-lizard/pancake-lizard"
+arch="all"
+license="BSD-3-Clause"
+depends="luajit libx11 libxinerama linux-pam"
+makedepends="luajit-dev"
+subpackages="$pkgname-doc"
+source="https://github.com/pancake-lizard/pancake-lizard/archive/v$pkgver.tar.gz"
+
+build() {
+	# No compilation needed for LuaJIT project
+	return 0
+}
+
+package() {
+	install -dm755 "$pkgdir"/usr/bin
+	install -dm755 "$pkgdir"/usr/lib/$pkgname
+
+	install -m755 pancake/pancake.lua "$pkgdir"/usr/bin/pancake
+	install -m755 pancake-lizard/pancake-lizard.lua "$pkgdir"/usr/bin/pancake-lizard
+
+	cp -r pancake "$pkgdir"/usr/lib/$pkgname/
+	cp -r pancake-lizard "$pkgdir"/usr/lib/$pkgname/
+	cp -r sryup "$pkgdir"/usr/lib/$pkgname/
+	cp -r batter "$pkgdir"/usr/lib/$pkgname/
+	cp -r blueberry "$pkgdir"/usr/lib/$pkgname/
+	cp -r eggy "$pkgdir"/usr/lib/$pkgname/
+	cp -r eggshell "$pkgdir"/usr/lib/$pkgname/
+	cp -r shared "$pkgdir"/usr/lib/$pkgname/
+
+	# Fix shebangs
+	sed -i '1s|.*|#!/usr/bin/env luajit|' "$pkgdir"/usr/bin/pancake
+	sed -i '1s|.*|#!/usr/bin/env luajit|' "$pkgdir"/usr/bin/pancake-lizard
+}
+
+check() {
+	# Syntax check all Lua files
+	for f in $(find . -name "*.lua"); do
+		luajit -b "$f" /dev/null || return 1
+	done
+}

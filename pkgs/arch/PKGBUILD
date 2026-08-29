@@ -1,0 +1,35 @@
+# Maintainer: Pancake-Lizard Team <team@pancake-lizard.org>
+pkgname=pancake-lizard
+pkgver=0.1
+pkgrel=1
+pkgdesc="LuaJIT-first desktop environment"
+arch=('x86_64' 'i686')
+url="https://github.com/pancake-lizard/pancake-lizard"
+license=('BSD-3-Clause')
+depends=('luajit' 'libx11' 'libxinerama' 'pam')
+makedepends=('git')
+source=("https://github.com/pancake-lizard/pancake-lizard/archive/v${pkgver}.tar.gz")
+sha256sums=('SKIP')
+
+package() {
+	cd "${pkgname}-${pkgver}"
+
+	install -dm755 "${pkgdir}/usr/bin"
+	install -dm755 "${pkgdir}/usr/lib/${pkgname}"
+
+	install -m755 pancake/pancake.lua "${pkgdir}/usr/bin/pancake"
+	install -m755 pancake-lizard/pancake-lizard.lua "${pkgdir}/usr/bin/pancake-lizard"
+
+	cp -r pancake "${pkgdir}/usr/lib/${pkgname}/"
+	cp -r pancake-lizard "${pkgdir}/usr/lib/${pkgname}/"
+	cp -r sryup "${pkgdir}/usr/lib/${pkgname}/"
+	cp -r batter "${pkgdir}/usr/lib/${pkgname}/"
+	cp -r blueberry "${pkgdir}/usr/lib/${pkgname}/"
+	cp -r eggy "${pkgdir}/usr/lib/${pkgname}/"
+	cp -r eggshell "${pkgdir}/usr/lib/${pkgname}/"
+	cp -r shared "${pkgdir}/usr/lib/${pkgname}/"
+
+	# Fix shebangs
+	sed -i '1s|.*|#!/usr/bin/env luajit|' "${pkgdir}/usr/bin/pancake"
+	sed -i '1s|.*|#!/usr/bin/env luajit|' "${pkgdir}/usr/bin/pancake-lizard"
+}
