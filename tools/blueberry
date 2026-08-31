@@ -1,0 +1,18 @@
+#!/usr/bin/env luajit
+
+local base = arg[0]:match("^(.+)/[^/]+$") or "."
+local libdir = base .. "/../lib/pancake-lizard"
+package.path = libdir .. "/shared/?.lua;" .. libdir .. "/?.lua;" .. package.path
+
+local dispatcher = require("dispatcher")
+
+local function main()
+    return dispatcher.run("blueberry", arg)
+end
+
+local ok, err = xpcall(main, debug.traceback)
+if not ok then
+    io.stderr:write("error: " .. err .. "\n")
+    os.exit(1)
+end
+os.exit(err or 0)

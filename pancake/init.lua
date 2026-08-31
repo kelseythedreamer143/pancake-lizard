@@ -2,6 +2,7 @@ local init = {}
 local log = require("log")
 local version = require("version")
 local fs = require("fs")
+local home = require("home")
 
 local logger = log.init("pancake")
 
@@ -34,6 +35,9 @@ function init.run(target)
     logger.info("Set current release to %s", ver)
 
     init.write_version_file(PANCAKE_DIR, ver)
+    
+    init.create_user_config()
+    
     logger.info("Initialization complete")
     return 0
 end
@@ -145,6 +149,367 @@ end
 function init.write_version_file(base_dir, ver)
     local path = base_dir .. "/VERSION"
     fs.write_file(path, ver .. "\n")
+end
+
+function init.create_user_config()
+    local home_dir = os.getenv("HOME")
+    if not home_dir then
+        logger.warning("HOME not set, skipping user config creation")
+        return
+    end
+    
+    local config_root = home_dir .. "/.config/pancake-lizard"
+    logger.info("Creating user config at %s", config_root)
+    
+    home.ensure_config_dirs(home_dir)
+    
+    local configs = {
+        ["pancake/pancake.lua"] = init.default_pancake_config(),
+        ["pancake-lizard/pancake-lizard.lua"] = init.default_pancake_lizard_config(),
+        ["sryup/sryup.lua"] = init.default_sryup_config(),
+        ["batter/batter.lua"] = init.default_batter_config(),
+        ["blueberry/blueberry.lua"] = init.default_blueberry_config(),
+        ["eggy/eggy.lua"] = init.default_eggy_config(),
+        ["eggshell/eggshell.lua"] = init.default_eggshell_config(),
+    }
+    
+    for path, content in pairs(configs) do
+        local full_path = config_root .. "/" .. path
+        if not fs.exists(full_path) then
+            fs.write_file(full_path, content)
+            logger.debug("Created user config: %s", full_path)
+        else
+            logger.debug("User config exists, skipping: %s", full_path)
+        end
+    end
+end
+
+function init.default_pancake_config()
+    return [[
+#!/usr/bin/env luajit
+
+-- Pancake CLI configuration
+-- This is the user's pancake configuration.
+-- The actual pancake CLI implementation lives in the system installation.
+
+local log = require("log")
+local argparse = require("argparse")
+
+local logger = log.init("pancake")
+
+local function main()
+    local parser = argparse("pancake", "Pancake-Lizard CLI")
+    parser:flag("--version", "Show version and exit")
+    parser:option("--init", "Initialize release by version or codename"):args(1)
+    parser:flag("--logs", "Show combined Pancake logs")
+    parser:flag("--restart", "Restart Pancake")
+    parser:flag("--kill", "Kill Pancake")
+
+    local args = parser:parse()
+
+    if args.version then
+        local version = require("version")
+        print(version.full())
+        return 0
+    end
+
+    if args.init then
+        local init = require("init")
+        return init.run(args.init)
+    end
+
+    if args.logs then
+        local logs = require("logs")
+        return logs.show()
+    end
+
+    if args.restart then
+        logger.info("Restart requested")
+        -- TODO: implement restart via IPC
+        return 0
+    end
+
+    if args.kill then
+        logger.info("Kill requested")
+        -- TODO: implement kill via IPC
+        return 0
+    end
+
+    parser:print_help()
+    return 0
+end
+
+local ok, err = xpcall(main, debug.traceback)
+if not ok then
+    logger.error("%s", err)
+    os.exit(1)
+end
+os.exit(err or 0)
+]]
+end
+
+function init.default_pancake_lizard_config()
+    return [[
+#!/usr/bin/env luajit
+
+-- Pancake-Lizard session launcher configuration
+-- This is the user's pancake-lizard session configuration.
+-- It is executed by the pancake-lizard dispatcher to start the desktop session.
+
+local log = require("log")
+local fs = require("fs")
+local home = require("home")
+
+local logger = log.init("pancake-lizard")
+
+local function main()
+    logger.info("Starting Pancake-Lizard session")
+    
+    local config_dir = os.getenv("PANCAKE_LIZARD_CONFIG_DIR")
+    local data_dir = os.getenv("PANCAKE_LIZARD_DATA_DIR")
+    local log_dir = os.getenv("PANCAKE_LIZARD_LOG_DIR")
+    local target_home = os.getenv("PANCAKE_LIZARD_HOME")
+    
+    logger.debug("Config dir: %s", config_dir)
+    logger.debug("Data dir: %s", data_dir)
+    logger.debug("Log dir: %s", log_dir)
+    logger.debug("Home: %s", target_home)
+    
+    -- Load user's session configuration
+    local session_config_path = config_dir .. "/session.lua"
+    local session_config = {}
+    if fs.exists(session_config_path) then
+        local chunk = loadfile(session_config_path)
+        if chunk then
+            session_config = chunk() or {}
+        end
+    end
+    
+    -- Determine which components to start
+    local components = session_config.components or {
+        "sryup",
+        "eggshell",
+        "eggy",
+    }
+    
+    -- Start components
+    local started = {}
+    for _, comp in ipairs(components) do
+        logger.info("Starting component: %s", comp)
+        local ok, err = pcall(function()
+            local mod = require(comp)
+            local instance = mod.start()
+            if instance then
+                started[comp] = instance
+            else
+                logger.error("Failed to start %s", comp)
+            end
+        end)
+        if not ok then
+            logger.error("Error starting %s: %s", comp, err)
+        end
+    end
+    
+    -- Run event loop
+    local ipc = require("ipc")
+    ipc.init()
+    
+    logger.info("Pancake-Lizard session running")
+    logger.info("Press Mod+Shift+Q to quit")
+    
+    ipc.run_event_loop()
+    
+    -- Cleanup
+    logger.info("Shutting down")
+    for comp, instance in pairs(started) do
+        if instance.stop then
+            instance.stop(instance)
+        end
+    end
+    
+    return 0
+end
+
+local ok, err = xpcall(main, debug.traceback)
+if not ok then
+    logger.error("%s", err)
+    os.exit(1)
+end
+os.exit(err or 0)
+]]
+end
+
+function init.default_sryup_config()
+    return [[
+#!/usr/bin/env luajit
+
+-- Sryup window manager configuration
+-- This is the user's sryup configuration.
+-- Modify this file to customize your window manager behavior.
+
+local sryup = require("sryup")
+local log = require("log")
+
+local logger = log.init("sryup")
+
+-- User configuration overrides
+local config = {
+    modkey = "Mod4",
+    terminal = "blueberry",
+    launcher = "batter",
+    border_width = 2,
+    border_color_normal = 0x1a1028,
+    border_color_focus = 0x7c4dff,
+    gap = 8,
+    tags = 9,
+}
+
+-- Apply user config to sryup module
+if sryup.configure then
+    sryup.configure(config)
+end
+
+-- Start sryup if run directly (not required via pancake-lizard)
+if arg and arg[0] and arg[0]:match("sryup%.lua$") then
+    local wm = sryup.start()
+    if wm then
+        wm.run()
+    end
+end
+
+return sryup
+]]
+end
+
+function init.default_batter_config()
+    return [[
+#!/usr/bin/env luajit
+
+-- Batter application launcher configuration
+-- This is the user's batter configuration.
+
+local batter = require("batter")
+local log = require("log")
+
+local logger = log.init("batter")
+
+local config = {
+    prompt = "Run: ",
+    font = "monospace-12",
+    height = 30,
+}
+
+if batter.configure then
+    batter.configure(config)
+end
+
+if arg and arg[0] and arg[0]:match("batter%.lua$") then
+    batter.start()
+end
+
+return batter
+]]
+end
+
+function init.default_blueberry_config()
+    return [[
+#!/usr/bin/env luajit
+
+-- Blueberry terminal configuration
+-- This is the user's blueberry configuration.
+
+local blueberry = require("blueberry")
+local log = require("log")
+
+local logger = log.init("blueberry")
+
+local config = {
+    font = "monospace-12",
+    width = 800,
+    height = 600,
+    shell = os.getenv("SHELL") or "/bin/sh",
+}
+
+if blueberry.configure then
+    blueberry.configure(config)
+end
+
+if arg and arg[0] and arg[0]:match("blueberry%.lua$") then
+    local term = blueberry.start()
+    if term then
+        term.run()
+    end
+end
+
+return blueberry
+]]
+end
+
+function init.default_eggy_config()
+    return [[
+#!/usr/bin/env luajit
+
+-- Eggy screen locker configuration
+-- This is the user's eggy configuration.
+
+local eggy = require("eggy")
+local log = require("log")
+
+local logger = log.init("eggy")
+
+local config = {
+    background_color = 0x1a1028,
+    font = "monospace-16",
+    max_attempts = 3,
+}
+
+if eggy.configure then
+    eggy.configure(config)
+end
+
+if arg and arg[0] and arg[0]:match("eggy%.lua$") then
+    local locker = eggy.start()
+    if locker then
+        locker.run()
+    end
+end
+
+return eggy
+]]
+end
+
+function init.default_eggshell_config()
+    return [[
+#!/usr/bin/env luajit
+
+-- Eggshell desktop shell/bar configuration
+-- This is the user's eggshell configuration.
+
+local eggshell = require("eggshell")
+local log = require("log")
+
+local logger = log.init("eggshell")
+
+local config = {
+    height = 28,
+    background_color = 0x1a1028,
+    font = "monospace-10",
+    position = "top",
+}
+
+if eggshell.configure then
+    eggshell.configure(config)
+end
+
+if arg and arg[0] and arg[0]:match("eggshell%.lua$") then
+    local shell = eggshell.start()
+    if shell then
+        shell.run()
+    end
+end
+
+return eggshell
+]]
 end
 
 return init

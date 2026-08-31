@@ -16,20 +16,23 @@ package() {
 
 	install -dm755 "${pkgdir}/usr/bin"
 	install -dm755 "${pkgdir}/usr/lib/${pkgname}"
+	install -dm755 "${pkgdir}/usr/lib/${pkgname}/shared"
+	install -dm755 "${pkgdir}/usr/lib/${pkgname}/pancake"
+	install -dm755 "${pkgdir}/usr/lib/${pkgname}/pancake-lizard"
+	install -dm755 "${pkgdir}/usr/share/${pkgname}"
 
-	install -m755 pancake/pancake.lua "${pkgdir}/usr/bin/pancake"
-	install -m755 pancake-lizard/pancake-lizard.lua "${pkgdir}/usr/bin/pancake-lizard"
+	# Install dispatchers
+	for tool in pancake pancake-lizard sryup batter blueberry eggy eggshell; do
+		install -m755 "tools/$tool" "${pkgdir}/usr/bin/$tool"
+	done
 
+	# Install system runtime modules
 	cp -r pancake "${pkgdir}/usr/lib/${pkgname}/"
 	cp -r pancake-lizard "${pkgdir}/usr/lib/${pkgname}/"
-	cp -r sryup "${pkgdir}/usr/lib/${pkgname}/"
-	cp -r batter "${pkgdir}/usr/lib/${pkgname}/"
-	cp -r blueberry "${pkgdir}/usr/lib/${pkgname}/"
-	cp -r eggy "${pkgdir}/usr/lib/${pkgname}/"
-	cp -r eggshell "${pkgdir}/usr/lib/${pkgname}/"
-	cp -r shared "${pkgdir}/usr/lib/${pkgname}/"
+	cp -r lib/shared "${pkgdir}/usr/lib/${pkgname}/"
 
 	# Fix shebangs
-	sed -i '1s|.*|#!/usr/bin/env luajit|' "${pkgdir}/usr/bin/pancake"
-	sed -i '1s|.*|#!/usr/bin/env luajit|' "${pkgdir}/usr/bin/pancake-lizard"
+	for tool in pancake pancake-lizard sryup batter blueberry eggy eggshell; do
+		sed -i '1s|.*|#!/usr/bin/env luajit|' "${pkgdir}/usr/bin/$tool"
+	done
 }

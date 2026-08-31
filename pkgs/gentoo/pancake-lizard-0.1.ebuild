@@ -25,16 +25,15 @@ DEPEND="${RDEPEND}"
 
 src_install() {
 	lua-single_src_install() {
-		dobin pancake/pancake.lua
-		dobin pancake-lizard/pancake-lizard.lua
+		# Install dispatchers
+		for tool in pancake pancake-lizard sryup batter blueberry eggy eggshell; do
+			dobin "tools/${tool}"
+		done
+
+		# Install system runtime modules
 		exeinto /usr/lib/pancake-lizard
 		doexe -r pancake
 		doexe -r pancake-lizard
-		doexe -r sryup
-		doexe -r batter
-		doexe -r blueberry
-		doexe -r eggy
-		doexe -r eggshell
 		doexe -r shared
 	}
 	lua-single_src_install

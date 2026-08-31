@@ -11,7 +11,7 @@ The project is intentionally minimal and heavily customizable. The components ar
 ## components
 
 - `pancake` — CLI and suite management
-- `pancake-lizard` — launcher/startup entrypoint
+- `pancake-lizard` — session launcher/startup entrypoint
 - `sryup` — window manager
 - `batter` — launcher/menu
 - `blueberry` — terminal
@@ -19,6 +19,169 @@ The project is intentionally minimal and heavily customizable. The components ar
 - `eggshell` — desktop shell/bar
 - `desktop-portal/` — Pancake-Lizard XDG desktop portal integration
 - `lib/shared/` — shared LuaJIT modules used by the components
+
+## architecture
+
+Pancake-Lizard uses a **dispatcher-based architecture**. The system installation provides tiny entrypoint binaries in `/usr/bin/` that locate and execute the user's actual configuration scripts from `~/.config/pancake-lizard/`.
+
+### system installation (`/usr/bin/`)
+
+```text
+/usr/bin/
+├── pancake
+├── pancake-lizard
+├── sryup
+├── batter
+├── blueberry
+├── eggy
+└── eggshell
+```
+
+These are **dispatchers** — not implementations. Each dispatcher:
+1. Parses dispatcher-specific options (`--help`, `--home`)
+2. Determines the target user's home directory
+3. Locates `<home>/.config/pancake-lizard/<tool>/<tool>.lua`
+4. Executes that LuaJIT script with forwarded arguments
+
+### user configuration (`~/.config/pancake-lizard/`)
+
+```text
+~/.config/pancake-lizard/
+├── pancake/
+│   └── pancake.lua
+├── pancake-lizard/
+│   └── pancake-lizard.lua
+├── sryup/
+│   └── sryup.lua
+├── batter/
+│   └── batter.lua
+├── blueberry/
+│   └── blueberry.lua
+├── eggy/
+│   └── eggy.lua
+└── eggshell/
+    └── eggshell.lua
+```
+
+**The user's configuration directory is the source of truth.** The actual component implementations live here and are fully user-customizable.
+
+### runtime data (`~/.local/share/pancake/`)
+
+```text
+~/.local/share/pancake/
+├── releases/
+│   └── <version>/
+│       ├── main.lua
+│       ├── version.lua
+│       ├── components.lua
+│       └── config.lua
+├── current -> releases/<version>/
+├── VERSION
+└── logs/
+```
+
+Release data and logs are kept separate from configuration.
+
+## startup flow
+
+The intended graphical-session startup:
+
+```text
+startx
+  ↓
+.xinitrc
+  ↓
+exec pancake-lizard
+  ↓
+Pancake-Lizard dispatcher
+  ↓
+set environment variables
+  ↓
+locate user's Pancake-Lizard configuration
+  ↓
+load configured Lua scripts
+  ↓
+start configured desktop components
+```
+
+A normal `.xinitrc` simply contains:
+
+```sh
+exec pancake-lizard
+```
+
+The user does NOT need to manually launch `sryup &`, `eggshell &`, etc. — Pancake-Lizard starts the configured session components.
+
+## usage
+
+### initializing
+
+After system installation:
+
+```bash
+pancake --init v0.1
+```
+
+This:
+1. Downloads/creates the release in `~/.local/share/pancake/releases/v0.1/`
+2. Creates the user configuration structure in `~/.config/pancake-lizard/`
+3. Sets the current release symlink
+
+### running tools
+
+Each tool dispatcher forwards arguments to the user's configuration script:
+
+```bash
+# Run sryup (window manager) using your config
+sryup
+
+# Run with explicit home directory (useful for root/testing)
+sryup --home=/home/aubrey
+
+# Run as root targeting a user's config
+sudo sryup --home=/home/aubrey
+
+# Forward arguments to the user script
+sryup --home=/home/aubrey --display :1 --foo bar
+```
+
+The dispatcher consumes only `--home` and `--help`. Everything else is passed to the Lua script.
+
+### dispatcher options
+
+All tools support:
+
+```bash
+--home=PATH     Use PATH as the target user's home directory
+--home PATH     Use PATH as the target user's home directory (space syntax)
+--help, -h      Show dispatcher help
+```
+
+### root execution
+
+**Root execution is allowed.** There is no blanket prohibition. The `--home` option exists specifically so callers (including root) can explicitly select which user's configuration to use.
+
+```bash
+# Valid: root running tool for a specific user
+sudo sryup --home=/home/aubrey
+
+# Valid: root running for root's own config
+sudo sryup
+
+# Valid: testing with arbitrary home
+sryup --home=/tmp/test-home
+```
+
+## configuration
+
+Each component's user configuration is a Lua script that can:
+
+- Override default settings
+- Customize keybindings, colors, layouts
+- Hook into component lifecycle events
+- Replace components entirely
+
+The default configurations created by `pancake --init` provide sensible defaults and demonstrate the configuration API.
 
 ## current state
 

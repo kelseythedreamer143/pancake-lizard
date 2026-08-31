@@ -1,0 +1,86 @@
+#!/usr/bin/env luajit
+
+local base = arg[0]:match("^(.+)/[^/]+$") or "."
+local libdir = base .. "/../lib/pancake-lizard"
+package.path = libdir .. "/shared/?.lua;" .. libdir .. "/?.lua;" .. package.path
+
+local dispatcher = require("dispatcher")
+local home = require("home")
+local log = require("log")
+
+local logger = log.init("pancake-lizard")
+
+local function main()
+    local parsed, err = dispatcher.parse_args(arg)
+    if not parsed then
+        io.stderr:write("error: " .. err .. "\n")
+        return 1
+    end
+    
+    if parsed.help then
+        print("Usage: pancake-lizard [options] [arguments...]")
+        print("")
+        print("Options:")
+        print("  --home=PATH     Use PATH as the target user's home directory")
+        print("  --home PATH     Use PATH as the target user's home directory")
+        print("  --help, -h      Show this help message")
+        print("")
+        print("Starts the Pancake-Lizard desktop session using the user's configuration.")
+        print("The session configuration is loaded from:")
+        print("  <home>/.config/pancake-lizard/pancake-lizard/pancake-lizard.lua")
+        return 0
+    end
+    
+    local target_home, err = home.resolve_home(parsed.home)
+    if not target_home then
+        io.stderr:write("error: " .. err .. "\n")
+        return 1
+    end
+    
+    local script_path = home.script_path(target_home, "pancake-lizard")
+    if not require("fs").exists(script_path) then
+        io.stderr:write(string.format("error: configuration script not found:\n  %s\n", script_path))
+        return 1
+    end
+    
+    local pancake_config_dir = target_home .. "/.config/pancake-lizard"
+    local pancake_data_dir = target_home .. "/.local/share/pancake"
+    local pancake_log_dir = target_home .. "/.local/share/pancake/logs"
+    
+    logger.info("Starting Pancake-Lizard session for home: %s", target_home)
+    logger.debug("Config dir: %s", pancake_config_dir)
+    logger.debug("Data dir: %s", pancake_data_dir)
+    logger.debug("Log dir: %s", pancake_log_dir)
+    
+    local luajit = dispatcher.find_luajit()
+    local cmd_args = {luajit, script_path}
+    for _, a in ipairs(parsed.tool_args) do
+        table.insert(cmd_args, a)
+    end
+    
+    logger.debug("Executing: %s", table.concat(cmd_args, " "))
+    
+    local posix = require("posix")
+    local pid = posix.fork()
+    if pid == 0 then
+        posix.setenv("PANCAKE_LIZARD_HOME", target_home, true)
+        posix.setenv("PANCAKE_LIZARD_CONFIG_DIR", pancake_config_dir, true)
+        posix.setenv("PANCAKE_LIZARD_DATA_DIR", pancake_data_dir, true)
+        posix.setenv("PANCAKE_LIZARD_LOG_DIR", pancake_log_dir, true)
+        posix.setenv("PANCAKE_LIZARD_TOOL", "pancake-lizard", true)
+        posix.execvp(luajit, cmd_args)
+        os.exit(1)
+    elseif pid and pid > 0 then
+        local status = posix.waitpid(pid)
+        return status or 0
+    else
+        return 1
+    end
+end
+
+local ok, err = xpcall(main, debug.traceback)
+if not ok then
+    logger.error("%s", err)
+    os.exit(1)
+end
+os.exit(err or 0)

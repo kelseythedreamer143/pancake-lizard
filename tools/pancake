@@ -1,0 +1,103 @@
+#!/usr/bin/env luajit
+
+local base = arg[0]:match("^(.+)/[^/]+$") or "."
+local libdir = base .. "/../lib/pancake-lizard"
+package.path = libdir .. "/shared/?.lua;" .. libdir .. "/pancake/?.lua;" .. libdir .. "/?.lua;" .. package.path
+
+local dispatcher = require("dispatcher")
+local home = require("home")
+local log = require("log")
+
+local logger = log.init("pancake")
+
+local function main()
+    local parsed, err = dispatcher.parse_args(arg)
+    if not parsed then
+        io.stderr:write("error: " .. err .. "\n")
+        return 1
+    end
+    
+    if parsed.help then
+        print("Usage: pancake [options] [arguments...]")
+        print("")
+        print("Options:")
+        print("  --version       Show version and exit")
+        print("  --init=VERSION  Initialize release by version or codename")
+        print("  --logs          Show combined Pancake logs")
+        print("  --restart       Restart Pancake")
+        print("  --kill          Kill Pancake")
+        print("  --home=PATH     Use PATH as the target user's home directory")
+        print("  --home PATH     Use PATH as the target user's home directory")
+        print("  --help, -h      Show this help message")
+        return 0
+    end
+    
+    local target_home, err = home.resolve_home(parsed.home)
+    if not target_home then
+        io.stderr:write("error: " .. err .. "\n")
+        return 1
+    end
+    
+    -- Handle --version and --init without requiring user config
+    if parsed.tool_args[1] == "--version" or (parsed.tool_args[1] and parsed.tool_args[1]:match("^version$")) then
+        local version = require("version")
+        print(version.full())
+        return 0
+    end
+    
+    if parsed.tool_args[1] == "--init" or (parsed.tool_args[1] and parsed.tool_args[1]:match("^init$")) then
+        local init_version = parsed.tool_args[2]
+        if not init_version then
+            -- Check if --init=VERSION was parsed as an option
+            for _, v in ipairs(parsed.tool_args) do
+                if v:match("^init=") then
+                    init_version = v:sub(6)
+                    break
+                end
+            end
+        end
+        if not init_version then
+            logger.error("--init requires a version argument")
+            return 1
+        end
+        local init = require("init")
+        return init.run(init_version)
+    end
+    
+    -- For other commands, require user config
+    local script_path = home.script_path(target_home, "pancake")
+    if not require("fs").exists(script_path) then
+        io.stderr:write(string.format("error: configuration script not found:\n  %s\n", script_path))
+        io.stderr:write("Run 'pancake --init <version>' to initialize configuration.\n")
+        return 1
+    end
+    
+    local luajit = dispatcher.find_luajit()
+    local cmd_args = {luajit, script_path}
+    for _, a in ipairs(parsed.tool_args) do
+        table.insert(cmd_args, a)
+    end
+    
+    logger.debug("Executing: %s", table.concat(cmd_args, " "))
+    
+    local posix = require("posix")
+    local pid = posix.fork()
+    if pid == 0 then
+        posix.setenv("PANCAKE_LIZARD_HOME", target_home, true)
+        posix.setenv("PANCAKE_LIZARD_TOOL", "pancake", true)
+        posix.execvp(luajit, cmd_args)
+        os.exit(1)
+    elseif pid and pid > 0 then
+        local status = posix.waitpid(pid)
+        return status or 0
+    else
+        return 1
+    end
+end
+
+local ok, err = xpcall(main, debug.traceback)
+if not ok then
+    logger.error("%s", err)
+    os.exit(1)
+end
+os.exit(err or 0)
