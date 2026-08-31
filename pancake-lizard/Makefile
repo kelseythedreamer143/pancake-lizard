@@ -25,6 +25,11 @@ install: $(ALL_SYSTEM_SRCS) $(addprefix ../tools/,$(DISPATCHERS))
 	install -d $(DESTDIR)$(LIBDIR)/shared
 	install -d $(DESTDIR)$(LIBDIR)/pancake
 	install -d $(DESTDIR)$(LIBDIR)/pancake-lizard
+	install -d $(DESTDIR)$(LIBDIR)/sryup
+	install -d $(DESTDIR)$(LIBDIR)/batter
+	install -d $(DESTDIR)$(LIBDIR)/blueberry
+	install -d $(DESTDIR)$(LIBDIR)/eggy
+	install -d $(DESTDIR)$(LIBDIR)/eggshell
 	install -d $(DESTDIR)$(SHAREDIR)
 
 	for tool in $(DISPATCHERS); do \
@@ -33,6 +38,11 @@ install: $(ALL_SYSTEM_SRCS) $(addprefix ../tools/,$(DISPATCHERS))
 
 	cp -r ../pancake $(DESTDIR)$(LIBDIR)/
 	cp -r pancake-lizard $(DESTDIR)$(LIBDIR)/
+	cp -r ../sryup $(DESTDIR)$(LIBDIR)/
+	cp -r ../batter $(DESTDIR)$(LIBDIR)/
+	cp -r ../blueberry $(DESTDIR)$(LIBDIR)/
+	cp -r ../eggy $(DESTDIR)$(LIBDIR)/
+	cp -r ../eggshell $(DESTDIR)$(LIBDIR)/
 	cp -r ../lib/shared $(DESTDIR)$(LIBDIR)/
 
 	@echo "Installation complete."
@@ -44,6 +54,11 @@ uninstall:
 	done
 	rm -rf $(DESTDIR)$(LIBDIR)/pancake
 	rm -rf $(DESTDIR)$(LIBDIR)/pancake-lizard
+	rm -rf $(DESTDIR)$(LIBDIR)/sryup
+	rm -rf $(DESTDIR)$(LIBDIR)/batter
+	rm -rf $(DESTDIR)$(LIBDIR)/blueberry
+	rm -rf $(DESTDIR)$(LIBDIR)/eggy
+	rm -rf $(DESTDIR)$(LIBDIR)/eggshell
 	rm -rf $(DESTDIR)$(LIBDIR)/shared
 
 clean:

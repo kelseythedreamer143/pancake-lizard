@@ -4,6 +4,21 @@ local log = require("log")
 
 local logger = log.init("dispatcher")
 
+function dispatcher.get_libdir()
+    local base = arg[0]:match("^(.+)/[^/]+$") or "."
+    return base .. "/../lib/pancake-lizard"
+end
+
+function dispatcher.build_lua_path(tool, libdir)
+    libdir = libdir or dispatcher.get_libdir()
+    local paths = {
+        libdir .. "/shared/?.lua",
+        libdir .. "/" .. tool .. "/?.lua",
+        libdir .. "/?.lua",
+    }
+    return table.concat(paths, ";") .. ";" .. (os.getenv("LUA_PATH") or "")
+end
+
 function dispatcher.parse_args(argv)
     local result = {
         home = nil,
@@ -64,7 +79,7 @@ function dispatcher.resolve_config(home_dir, tool)
     return script_path
 end
 
-function dispatcher.exec_script(luajit, script_path, tool_args, env)
+function dispatcher.exec_script(luajit, script_path, tool_args, env, tool)
     local cmd_args = {luajit, script_path}
     for _, arg in ipairs(tool_args) do
         table.insert(cmd_args, arg)
@@ -80,6 +95,9 @@ function dispatcher.exec_script(luajit, script_path, tool_args, env)
                 posix.setenv(k, v, true)
             end
         end
+        -- Set LUA_PATH for the child process so it can find system modules
+        local lua_path = dispatcher.build_lua_path(tool)
+        posix.setenv("LUA_PATH", lua_path, true)
         -- Use execvp to preserve argument boundaries
         posix.execvp(luajit, cmd_args)
         -- If execvp returns, it failed
@@ -129,7 +147,7 @@ function dispatcher.run(tool, argv, extra_env)
         end
     end
     
-    return dispatcher.exec_script(luajit, script_path, parsed.tool_args, env)
+    return dispatcher.exec_script(luajit, script_path, parsed.tool_args, env, tool)
 end
 
 function dispatcher.print_help(tool)

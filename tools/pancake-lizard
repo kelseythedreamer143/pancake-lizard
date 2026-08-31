@@ -68,6 +68,10 @@ local function main()
         posix.setenv("PANCAKE_LIZARD_DATA_DIR", pancake_data_dir, true)
         posix.setenv("PANCAKE_LIZARD_LOG_DIR", pancake_log_dir, true)
         posix.setenv("PANCAKE_LIZARD_TOOL", "pancake-lizard", true)
+        -- Set LUA_PATH for the child process
+        local libdir = base .. "/../lib/pancake-lizard"
+        local lua_path = libdir .. "/shared/?.lua;" .. libdir .. "/pancake-lizard/?.lua;" .. libdir .. "/?.lua;" .. (os.getenv("LUA_PATH") or "")
+        posix.setenv("LUA_PATH", lua_path, true)
         posix.execvp(luajit, cmd_args)
         os.exit(1)
     elseif pid and pid > 0 then
